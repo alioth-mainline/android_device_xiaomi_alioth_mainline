@@ -23,3 +23,13 @@ vendor.sensors.wait_for_sensors_timeout_ms=30000
 vendor.sensors.composite.light_proximity.enabled=true
 vendor.sensors.composite.light_proximity.near_lux=0.5
 vendor.sensors.composite.light_proximity.far_lux=2.0
+
+# USB Gadget (Xiaomi VID/PID)
+ro.vendor.usb.vid=2717
+ro.vendor.usb.pid.adb=ff08
+ro.vendor.usb.pid.ptp=ff10
+ro.vendor.usb.pid.ptp.adb=ff18
+ro.vendor.usb.pid.mtp=ff40
+ro.vendor.usb.pid.mtp.adb=ff48
+ro.vendor.usb.pid.rndis=ff80
+ro.vendor.usb.pid.rndis.adb=ff88
