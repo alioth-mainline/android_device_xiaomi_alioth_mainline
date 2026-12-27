@@ -29,6 +29,7 @@ include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
 
 # Board
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
+TARGET_BOOTLOADER_BOARD_NAME := kona
 
 # Boot parameters
 BOARD_KERNEL_CMDLINE := \
@@ -131,6 +132,7 @@ BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 134217728
 BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 134217728
 
 # Properties
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Ramdisk

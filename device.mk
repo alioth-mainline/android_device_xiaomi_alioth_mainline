@@ -35,10 +35,7 @@ TARGET_RADIO_HAL := mm-radio
 PRODUCT_VENDOR_PROPERTIES += \
     ro.telephony.default_network=26,26
 
-# Device naming & memfd (system/product-owned properties)
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.product.marketname=POCO F3
-
+# memfd (system-owned property; vendor_init cannot set use_memfd_prop under enforcing)
 PRODUCT_SYSTEM_PROPERTIES += \
     sys.use_memfd=true
 
