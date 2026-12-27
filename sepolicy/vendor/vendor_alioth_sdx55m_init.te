@@ -1,0 +1,23 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+type vendor_alioth_sdx55m_init, domain;
+type vendor_alioth_sdx55m_init_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_alioth_sdx55m_init)
+
+allow vendor_alioth_sdx55m_init vendor_shell_exec:file rx_file_perms;
+allow vendor_alioth_sdx55m_init vendor_toolbox_exec:file rx_file_perms;
+
+# Stage EFS and mdmddr images from UFS partitions (read-only) to /vendor/firmware_sdx55m (tmpfs)
+r_dir_file(vendor_alioth_sdx55m_init, block_device)
+allow vendor_alioth_sdx55m_init modem_block_device:blk_file r_file_perms;
+file_type_auto_trans(vendor_alioth_sdx55m_init, tmpfs, vendor_sdx55m_data_file, file)
+allow vendor_alioth_sdx55m_init tmpfs:dir rw_dir_perms;
+allow vendor_alioth_sdx55m_init vendor_sdx55m_data_file:file create_file_perms;
+
+# Keep SDX55M PCIe link active
+allow vendor_alioth_sdx55m_init vendor_sysfs_sdx55m_pcie:dir r_dir_perms;
+allow vendor_alioth_sdx55m_init vendor_sysfs_sdx55m_pcie:file rw_file_perms;

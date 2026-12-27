@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Allow staged SDX55M firmware files to live on tmpfs
+allow vendor_sdx55m_data_file tmpfs:filesystem associate;
