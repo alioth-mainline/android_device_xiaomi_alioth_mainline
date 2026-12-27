@@ -1,0 +1,18 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /init.recovery.mainline.qcom.rc
+
+on init
+    rm /dev/block/bootdevice
+    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+
+on early-fs
+    setprop sys.usb.controller a600000.usb
+    setprop sys.usb.configfs 1
+
+on boot
+    setprop sys.usb.config none
+    setprop sys.usb.config adb

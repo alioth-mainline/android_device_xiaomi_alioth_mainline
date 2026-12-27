@@ -1,0 +1,67 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /vendor/etc/init/hw/init.mainline.qcom.rc
+
+on early-init
+    setprop sys.usb.controller a600000.usb
+    setprop vendor.usb.controller a600000.usb
+    setprop vendor.remoteproc.sdsp_ready 0
+
+on property:init.svc.vendor.sensors-mainline=running && property:vendor.remoteproc.sdsp_ready=0
+    stop vendor.sensors-mainline
+
+# Kernel module loading
+on post-fs
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules ath11k_pci
+    trigger start_all_remoteproc
+
+# Boot SLPI last (via vendor.remoteproc.slpi.ignore=1 + trigger_start
+# after qrtr-cfg 1 / vendor.tqftpserv) so start_remoteproc.sh does not
+# block init for >1s booting CDSP/ADSP while SLPI waits for FastRPC.
+# As soon as SLPI is up, start hexagonrpcd-sdsp-rootpd/sdsp immediately,
+# wait briefly for sns_registry, then start vendor.sensors-mainline.
+on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp_ready=0
+    setprop vendor.remoteproc.trigger_start slpi
+
+on property:vendor.remoteproc.slpi.is_started=1 && property:vendor.remoteproc.sdsp_ready=0
+    wait /dev/fastrpc-sdsp 5
+    stop vendor.hexagonrpcd-sdsp
+    start vendor.hexagonrpcd-sdsp-rootpd
+    start vendor.hexagonrpcd-sdsp
+    setprop vendor.remoteproc.sdsp_ready 1
+    start vendor.sensors-mainline
+
+# SLPI root protection domain listener (required alongside hexagonrpcd-sdsp
+# sensorspd so SM8250 SLPI initializes sns_registry)
+service vendor.hexagonrpcd-sdsp-rootpd /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -R /vendor/etc/hexagonrpcd-root
+    user system
+    group system
+    disabled
+
+# Launch ModemManager via /vendor/bin/sh in vendor_modemmanager so the
+# same-domain execve clears AT_SECURE and GLib/GDBus honors
+# DBUS_SYSTEM_BUS_ADDRESS under SELinux enforcing.
+service vendor.modemmanager /vendor/bin/sh -c "exec /vendor/bin/ModemManager --log-level=INFO"
+    override
+    setenv DBUS_SYSTEM_BUS_ADDRESS unix:path=/data/vendor/dbus/system_bus_socket
+    class late_start
+    user root
+    group root system radio
+    seclabel u:r:vendor_modemmanager:s0
+
+on post-fs-data
+    mkdir /data/vendor/fpc 0700 system system
+    mount tmpfs tmpfs /vendor/firmware_sdx55m mode=0755,uid=0,gid=0,size=32M
+    exec u:r:vendor_alioth_sdx55m_init:s0 -- /vendor/bin/init.alioth.sdx55m.sh
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor_dlkm/lib/modules mhi_pci_generic
+
+# Mount
+on fs
+    mount_all --early
+
+on late-fs
+    mount_all --late
