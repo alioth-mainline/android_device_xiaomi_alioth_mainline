@@ -110,6 +110,7 @@ PRODUCT_PACKAGES += \
     all_symlink_firmware_alioth_venus \
     android.hardware.biometrics.fingerprint-service.alioth \
     android.hardware.gnss-service.alioth \
+    android.hardware.thermal-service.mainline \
     ApertureOverlayAlioth \
     FrameworkResOverlayAlioth \
     SettingsOverlayAlioth \
@@ -153,4 +154,5 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
+    hardware/mainline/common \
     kernel/mainline/configs

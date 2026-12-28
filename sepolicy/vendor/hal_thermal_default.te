@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Allow reading /sys/class/thermal/thermal_zone* and cooling_device*
+r_dir_file(hal_thermal_default, sysfs_thermal)
+allow hal_thermal_default sysfs:dir r_dir_perms;
+allow hal_thermal_default sysfs:lnk_file r_file_perms;

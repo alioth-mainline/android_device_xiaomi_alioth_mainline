@@ -41,6 +41,7 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.alioth	u:object_r:hal_fingerprint_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gnss-service\.alioth	u:object_r:hal_gnss_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.mm-radio-service	u:object_r:rild_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.mainline	u:object_r:hal_thermal_default_exec:s0
 /(vendor|system/vendor)/bin/init\.alioth\.sdx55m\.sh			u:object_r:vendor_alioth_sdx55m_init_exec:s0
 
 # Firmware mountpoints
