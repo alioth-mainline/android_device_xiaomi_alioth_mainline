@@ -13,7 +13,6 @@ TARGET_INITIAL_BRINGUP := false
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 TARGET_HAS_IR := true
 TARGET_HAS_VIBRATOR := true
-TARGET_VIBRATOR_HAL := mainline-rs
 # Temporarily disable s2idle until MHI poll-suspend & fastrpc freezer kernel fixes land
 TARGET_SUPPORTS_SUSPEND := false
 
@@ -120,7 +119,6 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.alioth \
     android.hardware.gnss-service.kona \
     android.hardware.thermal-service.mainline \
-    android.hardware.vibrator-service.mainline-rs \
     com.android.hardware.radio.qmi \
     kona-gnss \
     libqdMetaData \
