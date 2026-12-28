@@ -30,10 +30,14 @@ TARGET_HEALTH_HAL := default-aidl
 # load and NV12 layout conflicts with software fallback in gralloc_gbm_mesa)
 # TARGET_MEDIA_C2_HAL := v4l2_codec2
 
-# Radio (SDX55M 5G modem via ModemManager + mm-radio AIDL HAL)
-TARGET_RADIO_HAL := mm-radio
+# Radio (SDX55M 5G modem via Pure-QMI Rust AIDL v5 APEX + open AOSP generic-ims)
+TARGET_RADIO_HAL := none
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.telephony.default_network=26,26
+    ro.telephony.default_network=33,33
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.radio.is_vonr_enabled_0=true \
+    persist.radio.is_vonr_enabled_1=true
 
 # memfd (system-owned property; vendor_init cannot set use_memfd_prop under enforcing)
 PRODUCT_SYSTEM_PROPERTIES += \
@@ -109,8 +113,10 @@ PRODUCT_PACKAGES += \
     all_symlink_firmware_alioth_slpi \
     all_symlink_firmware_alioth_venus \
     android.hardware.biometrics.fingerprint-service.alioth \
-    android.hardware.gnss-service.alioth \
+    android.hardware.gnss-service.kona \
     android.hardware.thermal-service.mainline \
+    com.android.hardware.radio.qmi \
+    kona-gnss \
     ApertureOverlayAlioth \
     FrameworkResOverlayAlioth \
     SettingsOverlayAlioth \
@@ -139,6 +145,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
+# IMS (Open AOSP VoLTE / VoNR / VoWiFi / RCS / Carrier Video Call)
+$(call inherit-product, hardware/lineage/generic-ims/ims.mk)
+
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
@@ -146,6 +155,12 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/permissions/android.hardware.camera.flash.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash.xml \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
+    frameworks/native/data/etc/android.hardware.telephony.calling.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.calling.xml \
+    frameworks/native/data/etc/android.hardware.telephony.data.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.data.xml \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
+    frameworks/native/data/etc/android.hardware.telephony.messaging.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.messaging.xml \
+    frameworks/native/data/etc/android.hardware.telephony.radio.access.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.radio.access.xml \
+    frameworks/native/data/etc/android.hardware.telephony.subscription.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.subscription.xml \
     frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
 # Shipping API level (<= 33 keeps hwservicemanager enabled for Dolby HIDL DMS 2.0)
@@ -155,4 +170,5 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
     hardware/mainline/common \
+    hardware/mainline/qcom-experimental \
     kernel/mainline/configs

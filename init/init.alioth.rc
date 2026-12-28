@@ -43,17 +43,6 @@ service vendor.hexagonrpcd-sdsp-rootpd /vendor/bin/hexagonrpcd -f /dev/fastrpc-s
     group system
     disabled
 
-# Launch ModemManager via /vendor/bin/sh in vendor_modemmanager so the
-# same-domain execve clears AT_SECURE and GLib/GDBus honors
-# DBUS_SYSTEM_BUS_ADDRESS under SELinux enforcing.
-service vendor.modemmanager /vendor/bin/sh -c "exec /vendor/bin/ModemManager --log-level=INFO"
-    override
-    setenv DBUS_SYSTEM_BUS_ADDRESS unix:path=/data/vendor/dbus/system_bus_socket
-    class late_start
-    user root
-    group root system radio
-    seclabel u:r:vendor_modemmanager:s0
-
 on post-fs-data
     mkdir /data/vendor/fpc 0700 system system
     mount tmpfs tmpfs /vendor/firmware_sdx55m mode=0755,uid=0,gid=0,size=32M
