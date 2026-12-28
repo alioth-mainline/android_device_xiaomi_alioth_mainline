@@ -30,3 +30,6 @@ vendor_dlkm /vendor_dlkm ext4 noatime,ro wait,slotselect,logical,first_stage_mou
 
 # USB OTG
 /devices/platform/soc@0/a6f8800.usb/*/usb* auto auto defaults voldmanaged=usb:auto,noemulatedsd
+
+# ZRAM
+/dev/block/zram0 none swap defaults zramsize=50%
