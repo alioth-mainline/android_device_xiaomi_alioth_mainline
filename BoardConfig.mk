@@ -30,6 +30,7 @@ include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
 # Board
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 TARGET_BOOTLOADER_BOARD_NAME := kona
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Boot parameters
 BOARD_KERNEL_CMDLINE := \
