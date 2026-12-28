@@ -152,7 +152,7 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
 
 # QTI Gralloc (hardware/qcom-caf/sm8850/display/hal/gralloc + libqdmetadata)
 $(call soong_config_set_bool,qtidisplay,default,true)
-$(call soong_config_set_bool,qtidisplay,gralloc4,true)
+$(call soong_config_set,qtidisplay,gralloc4,true)
 $(call soong_config_set,qtidisplay,gralloc_handle_has_reserved_size,true)
 $(call soong_config_set,qtidisplay,gralloc_handle_has_custom_content_md_reserved_size,true)
 $(call soong_config_set,qtidisplay,gralloc_handle_has_ubwcp_format,true)
