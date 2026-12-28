@@ -13,7 +13,7 @@ TARGET_INITIAL_BRINGUP := false
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 TARGET_HAS_IR := true
 TARGET_HAS_VIBRATOR := true
-TARGET_SUPPORTS_SUSPEND ?= false
+TARGET_SUPPORTS_SUSPEND := true
 
 # Camera (Qualcomm CAMSS + mainline camera provider HAL with software ISP)
 TARGET_CAMERA_PROVIDER_HAL := mainline
