@@ -28,7 +28,6 @@
 /dev/block/sdf								u:object_r:bootloader_block_device:s0
 
 # Data
-/data/vendor/dbus(/.*)?							u:object_r:vendor_dbus_data_file:s0
 /data/vendor/fpc(/.*)?							u:object_r:vendor_fpc_data_file:s0
 
 # Devices
@@ -36,11 +35,8 @@
 /dev/wwan[0-9]+.*							u:object_r:vendor_wwan_device:s0
 
 # Executables
-/(vendor|system/vendor)/bin/ModemManager				u:object_r:vendor_modemmanager_exec:s0
-/(vendor|system/vendor)/bin/dbus-daemon					u:object_r:vendor_dbus_daemon_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.alioth	u:object_r:hal_fingerprint_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gnss-service\.kona	u:object_r:hal_gnss_default_exec:s0
-/(vendor|system/vendor)/bin/hw/android\.hardware\.mm-radio-service	u:object_r:rild_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.mainline	u:object_r:hal_thermal_default_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.qti\.hardware\.display\.allocator-service	u:object_r:hal_graphics_allocator_default_exec:s0
 /(vendor|system/vendor)/bin/init\.alioth\.sdx55m\.sh			u:object_r:vendor_alioth_sdx55m_init_exec:s0
