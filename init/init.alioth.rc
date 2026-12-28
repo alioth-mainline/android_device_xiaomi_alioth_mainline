@@ -48,9 +48,25 @@ service vendor.hexagonrpcd-sdsp-rootpd /vendor/bin/hexagonrpcd -f /dev/fastrpc-s
 
 on post-fs-data
     mkdir /data/vendor/fpc 0700 system system
+    mkdir /data/vendor/camera 0770 cameraserver camera
     mount tmpfs tmpfs /vendor/firmware_sdx55m mode=0755,uid=0,gid=0,size=32M
     exec u:r:vendor_alioth_sdx55m_init:s0 -- /vendor/bin/init.alioth.sdx55m.sh
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor_dlkm/lib/modules mhi_pci_generic
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor_dlkm/lib/modules camera
+    wait /dev/v4l-subdev18 5
+    start vendor.camera-provider-2-4
+
+# Camera provider@2.4 legacy/0 service with in-process IQtiMapper@3.0 + IPostProcService
+# shim (compiled into the binary so AT_SECURE under SELinux Enforcing cannot strip it).
+service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provider@2.4-service_64.alioth
+    interface android.hardware.camera.provider@2.4::ICameraProvider legacy/0
+    class hal
+    user cameraserver
+    group audio camera input drmrpc graphics
+    ioprio rt 4
+    capabilities SYS_NICE
+    task_profiles CameraServiceCapacity MaxPerformance
+    disabled
 
 # Mount
 on fs

@@ -65,6 +65,8 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz
 TARGET_KERNEL_SOURCE := kernel/mainline/sm8250-mainline
 TARGET_KERNEL_DTB := qcom/sm8250-xiaomi-alioth.dtb
 TARGET_DTB_LIST_WILDCARD := qcom/sm8250-xiaomi-alioth
+TARGET_KERNEL_EXT_MODULE_ROOT := vendor/qcom/opensource
+TARGET_KERNEL_EXT_MODULES := camera-kernel
 
 TARGET_KERNEL_CONFIG := \
     defconfig \
@@ -163,6 +165,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 
 # VINTF
 DEVICE_MANIFEST_FILE += \
-    $(DEVICE_PATH)/vintf/manifest.xml
+    $(DEVICE_PATH)/vintf/manifest.xml \
+    $(DEVICE_PATH)/configs/manifest_camera.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/dolby/dolby_framework_matrix.xml

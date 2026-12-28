@@ -11,3 +11,9 @@ modalias_handling enabled
 
 # SPI IR blaster (ir-spi-led -> /dev/lirc0)
 /dev/lirc0                0660   system     system
+
+# V4L2 video/subdev nodes & synx fence device for Titan 480 CamX camera stack
+/dev/video*               0666   media      camera
+/dev/media*               0660   cameraserver camera
+/dev/v4l-subdev*          0660   cameraserver camera
+/dev/synx_device          0660   system     camera

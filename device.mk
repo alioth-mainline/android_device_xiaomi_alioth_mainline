@@ -16,8 +16,8 @@ TARGET_HAS_VIBRATOR := true
 # Temporarily disable s2idle until MHI poll-suspend & fastrpc freezer kernel fixes land
 TARGET_SUPPORTS_SUSPEND := false
 
-# Camera (Qualcomm CAMSS + mainline camera provider HAL with software ISP)
-TARGET_CAMERA_PROVIDER_HAL := mainline
+# Camera (Stock POCO F3 CamX / CHI over out-of-tree Titan 480 camera-kernel)
+TARGET_CAMERA_PROVIDER_HAL := none
 
 # Graphics (Adreno A650 hardware acceleration via Mesa Freedreno/Turnip + QTI sm8850 Gralloc)
 TARGET_GRAPHICS := mesa
@@ -84,9 +84,10 @@ PRODUCT_PACKAGES += \
     libdynproc \
     libhapticgenerator
 
-# Dolby Atmos (prebuilt blobs are 4KB-aligned; device uses 4KB kernel pages)
+# Dolby Atmos & Stock CamX / CHI Camera (prebuilt blobs are 4KB-aligned)
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 $(call inherit-product, $(DEVICE_PATH)/audio/dolby.mk)
+$(call inherit-product, $(DEVICE_PATH)/camera.mk)
 
 # Boot animation
 TARGET_SCREEN_WIDTH := 1080
@@ -167,11 +168,8 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.encoder.supported.h264=true \
     ro.vendor.v4l2_codec2.encoder.supported.hevc=true
 
-# Permissions
+# Permissions (camera permissions are installed by camera.mk)
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
-    frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
-    $(DEVICE_PATH)/permissions/android.hardware.camera.flash.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash.xml \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
     frameworks/native/data/etc/android.hardware.telephony.calling.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.calling.xml \

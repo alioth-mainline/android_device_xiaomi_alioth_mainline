@@ -1,0 +1,19 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# CamX override settings for Xiaomi POCO F3 (alioth, SM8250) on mainline Linux 7.4.
+#
+
+# Disable downstream CVP/FD HW engines and NCS sensor service until validated
+disableCVPDriver=TRUE
+disableFDHWProcessing=TRUE
+enableNCSService=FALSE
+
+# Disable heavy debug/tuning dumps
+enable3ADebugData=FALSE
+enableTuningMetadata=FALSE
+
+# Keep UBWC disabled in camera paths to match vendor.gralloc.disable_ubwc=1
+# (Turnip + drm_hwcomposer linear scanout)
+enableUBWC=FALSE
