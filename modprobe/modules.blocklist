@@ -2,10 +2,16 @@
 # - mhi_pci_generic: must not auto-load before /vendor/firmware_mnt & /data are ready
 # - ath11k_pci: requests optional firmware-2.bin during probe, which self-deadlocks
 #   single-threaded ueventd for 60s; loaded asynchronously via exec_background in init.alioth.rc
-# - qcom-camss: grabs 14 /dev/video* nodes; blocklist from ueventd so qcom-iris always
+# - qcom-iris: blocklist so the mature venus-core/venus-dec/venus-enc driver binds
+#   qcom,sm8250-venus for v4l2_codec2 hardware video decoding
+# - venus-core: must not probe before /vendor/firmware_mnt is mounted in on fs;
+#   loaded via modules.load.normal in on post-fs before qcom-camss
+# - qcom-camss: grabs 14 /dev/video* nodes; blocklist from ueventd so venus always
 #   registers /dev/video0 and /dev/video1 before qcom-camss loads via modules.load.normal
 # - hci_uart: must not probe before /vendor/bt_firmware is mounted in on fs; loaded via modules.load.normal
 blocklist mhi_pci_generic
 blocklist ath11k_pci
+blocklist qcom-iris
+blocklist venus-core
 blocklist qcom-camss
 blocklist hci_uart

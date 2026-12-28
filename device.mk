@@ -26,8 +26,8 @@ TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 # Health (real PM8150B charger + QCOM FG + DS28E16 battery in 7.4-rc3 kernel)
 TARGET_HEALTH_HAL := default-aidl
 
-# Media (use AOSP software Codec2; qcom-iris VPU2 fails VIDIOC_REQBUFS -EINVAL
-# with v4l2_codec2 on Linux 7.4)
+# Media (use AOSP software Codec2; qcom-venus decide_core rejects v4l2_codec2
+# load and NV12 layout conflicts with software fallback in gralloc_gbm_mesa)
 # TARGET_MEDIA_C2_HAL := v4l2_codec2
 
 # Radio (SDX55M 5G modem via ModemManager + mm-radio AIDL HAL)

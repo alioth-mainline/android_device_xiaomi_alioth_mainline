@@ -1,4 +1,6 @@
-qcom-iris.ko
+venus-core.ko
+venus-dec.ko
+venus-enc.ko
 qcom-camss.ko
 hci_uart.ko
 mhi_sahara.ko
