@@ -19,15 +19,14 @@ on post-fs
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules ath11k_pci
     trigger start_all_remoteproc
 
-# Boot SLPI last (via vendor.remoteproc.slpi.ignore=1 + trigger_start
-# after qrtr-cfg 1 / vendor.tqftpserv) so start_remoteproc.sh does not
-# block init for >1s booting CDSP/ADSP while SLPI waits for FastRPC.
-# As soon as SLPI is up, start hexagonrpcd-sdsp-rootpd/sdsp immediately,
-# wait briefly for sns_registry, then start vendor.sensors-mainline.
+# Boot SLPI and attach hexagonrpcd-sdsp-rootpd/sdsp in ONE atomic action after
+# start_all_remoteproc (CDSP/ADSP) and start_modem_services (qrtr-cfg, pd-mapper,
+# tqftpserv) are up. Running exec + hexagonrpcd in a single action block
+# guarantees zero init-queue gap between SLPI boot and FastRPC attach (previously
+# a separate on-property action could be delayed >1.4s, missing SLPI's sns_registry
+# attach window).
 on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp_ready=0
-    setprop vendor.remoteproc.trigger_start slpi
-
-on property:vendor.remoteproc.slpi.is_started=1 && property:vendor.remoteproc.sdsp_ready=0
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh /vendor/bin/init.mainline.qcom.start_remoteproc.sh slpi
     wait /dev/fastrpc-sdsp 5
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd
