@@ -44,7 +44,6 @@
 /(vendor|system/vendor)/bin/init\.alioth\.sdx55m\.sh			u:object_r:vendor_alioth_sdx55m_init_exec:s0
 
 # Firmware mountpoints
-/(vendor|system/vendor)/bt_firmware(/.*)?				u:object_r:firmware_mnt_file:s0
 /(vendor|system/vendor)/firmware_sdx55m					u:object_r:firmware_mnt_file:s0
 
 # Same Process HAL (gralloc_gbm_mesa)

@@ -103,7 +103,6 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     alioth_vendor_sdx55m_firmware_mountpoint \
-    vendor_bt_firmware_mountpoint \
     all_symlink_firmware_alioth_bt \
     all_symlink_firmware_alioth_fpc \
     all_symlink_firmware_alioth_sdx55m \
