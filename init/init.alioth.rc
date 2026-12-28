@@ -64,3 +64,8 @@ on fs
 
 on late-fs
     mount_all --late
+
+on property:sys.boot_completed=1
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us 10000
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/rate_limit_us 10000
+    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/rate_limit_us 10000
