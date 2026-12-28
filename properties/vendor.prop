@@ -9,8 +9,11 @@ vendor.camera.device.imx582.focal_length=4.71
 vendor.camera.device.imx355.focal_length=2.82
 vendor.camera.device.s5k5e9.focal_length=9.42
 
-# Graphics & ADPF
+# Graphics & ADPF (QTI sm8850 Gralloc over DMA-BUF heaps + RGB UBWC)
 vendor.hwc.drm.scale_with_gpu=1
+vendor.gralloc.use_dma_buf_heaps=1
+vendor.gralloc.disable_ubwc=0
+vendor.gralloc.enable_fb_ubwc=1
 debug.sf.enable_adpf_cpu_hint=true
 debug.hwui.use_hint_manager=true
 

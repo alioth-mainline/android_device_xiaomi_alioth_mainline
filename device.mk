@@ -19,9 +19,9 @@ TARGET_SUPPORTS_SUSPEND := false
 # Camera (Qualcomm CAMSS + mainline camera provider HAL with software ISP)
 TARGET_CAMERA_PROVIDER_HAL := mainline
 
-# Graphics (Adreno A650 hardware acceleration via Mesa Freedreno/Turnip + gralloc_gbm_mesa)
+# Graphics (Adreno A650 hardware acceleration via Mesa Freedreno/Turnip + QTI sm8850 Gralloc)
 TARGET_GRAPHICS := mesa
-TARGET_GRAPHICS_ALLOCATOR_HAL := gralloc_gbm_mesa
+TARGET_GRAPHICS_ALLOCATOR_HAL := qti
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 
 # Health (real PM8150B charger + QCOM FG + DS28E16 battery in 7.4-rc3 kernel)
@@ -30,9 +30,9 @@ TARGET_HEALTH_HAL := default-aidl
 # Power (LineageOS libperfmgr AIDL HAL with ADPF + SM8250-AC powerhint.json)
 TARGET_POWER_HAL := perfmgr-lineage
 
-# Media (use AOSP software Codec2; qcom-venus decide_core rejects v4l2_codec2
-# load and NV12 layout conflicts with software fallback in gralloc_gbm_mesa)
-# TARGET_MEDIA_C2_HAL := v4l2_codec2
+# Media (Venus /dev/video0 enc, /dev/video1 dec via V4L2 Codec2 HAL + QTI Gralloc)
+TARGET_MEDIA_C2_HAL := v4l2_codec2
+TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 
 # Radio (SDX55M 5G modem via Pure-QMI Rust AIDL v5 APEX + open AOSP generic-ims)
 TARGET_RADIO_HAL := none
@@ -121,7 +121,10 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal-service.mainline \
     com.android.hardware.radio.qmi \
     kona-gnss \
+    libqdMetaData \
+    mapper.qti \
     task_profiles.alioth.json \
+    vendor.qti.hardware.display.allocator-service \
     ApertureOverlayAlioth \
     FrameworkResOverlayAlioth \
     SettingsOverlayAlioth \
@@ -153,6 +156,21 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # IMS (Open AOSP VoLTE / VoNR / VoWiFi / RCS / Carrier Video Call)
 $(call inherit-product, hardware/lineage/generic-ims/ims.mk)
 
+# Media (Venus V4L2 Codec2)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.v4l2_codec2.decoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.decoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp8=true \
+    ro.vendor.v4l2_codec2.decoder.supported.vp9=true \
+    ro.vendor.v4l2_codec2.encoder.supported.h264=true \
+    ro.vendor.v4l2_codec2.encoder.supported.hevc=true \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=8 \
+    ro.vendor.v4l2_codec2.encode_concurrent_instances=8 \
+    debug.stagefright.c2-poolmask=0x1f50000
+
 # Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
@@ -176,4 +194,5 @@ PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
     hardware/mainline/common \
     hardware/mainline/qcom-experimental \
+    hardware/qcom-caf/sm8850 \
     kernel/mainline/configs
