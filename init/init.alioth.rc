@@ -26,11 +26,13 @@ on post-fs
 # a separate on-property action could be delayed >1.4s, missing SLPI's sns_registry
 # attach window).
 on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp_ready=0
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 2"
     exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh /vendor/bin/init.mainline.qcom.start_remoteproc.sh slpi
     wait /dev/fastrpc-sdsp 5
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd
     start vendor.hexagonrpcd-sdsp
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1"
     setprop vendor.remoteproc.sdsp_ready 1
     start vendor.sensors-mainline
 
