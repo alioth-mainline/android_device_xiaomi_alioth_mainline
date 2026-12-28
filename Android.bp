@@ -15,3 +15,16 @@ mkdir {
     dir: "firmware_sdx55m",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "powerhint.json",
+    src: "configs/powerhint.json",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "task_profiles.alioth.json",
+    filename: "task_profiles.json",
+    src: "configs/task_profiles.json",
+    vendor: true,
+}

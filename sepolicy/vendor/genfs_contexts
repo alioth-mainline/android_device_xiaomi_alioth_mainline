@@ -12,6 +12,11 @@ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmi
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply		u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/wakeup12	u:object_r:sysfs_wakeup:s0
 
+# Devfreq (GPU & UFS for libperfmgr Power HAL)
+genfscon sysfs /class/devfreq												u:object_r:vendor_sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/devfreq/1d84000.ufshc						u:object_r:vendor_sysfs_devfreq:s0
+genfscon sysfs /devices/platform/soc@0/3d00000.gpu/devfreq/3d00000.gpu							u:object_r:vendor_sysfs_devfreq:s0
+
 # Display & Backlight
 genfscon sysfs /devices/platform/soc@0/ae00000.display-subsystem							u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc@0/ae00000.display-subsystem/ae94000.dsi/ae94000.dsi.0/backlight/panel0-backlight	u:object_r:vendor_sysfs_backlight:s0

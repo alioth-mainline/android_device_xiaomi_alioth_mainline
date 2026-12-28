@@ -6,6 +6,7 @@
 type vendor_dbus_data_file, file_type, data_file_type;
 type vendor_fpc_data_file, file_type, data_file_type;
 type vendor_sdx55m_data_file, file_type;
+type vendor_sysfs_devfreq, fs_type, sysfs_type;
 type vendor_sysfs_graphics, fs_type, sysfs_type;
 type vendor_sysfs_sdx55m_pcie, fs_type, sysfs_type;
 type vendor_sysfs_usb, fs_type, sysfs_type;
