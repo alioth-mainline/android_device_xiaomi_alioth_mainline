@@ -7,6 +7,7 @@
 #
 
 ALIOTH_VENDOR_PATH := vendor/xiaomi/alioth/proprietary/vendor
+SM8250_COMMON_VENDOR_PATH := vendor/xiaomi/sm8250-common/proprietary/vendor
 
 # Camera provider HAL (HIDL 2.4 legacy/0 with in-process mapper/postproc shim) + CPU OpenCL
 PRODUCT_PACKAGES += \
@@ -59,6 +60,13 @@ PRODUCT_COPY_FILES += \
     $(ALIOTH_VENDOR_PATH)/lib/rfsa/adsp/libmialgo_rfs_cdsp_skel.so:$(TARGET_COPY_OUT_VENDOR)/lib/rfsa/adsp/libmialgo_rfs_cdsp_skel.so \
     $(ALIOTH_VENDOR_PATH)/lib64/hw/camera.qcom.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/camera.qcom.so \
     $(ALIOTH_VENDOR_PATH)/lib64/hw/com.qti.chi.override.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/com.qti.chi.override.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/libcdsprpc.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcdsprpc.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/libqmi_cci.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqmi_cci.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/libqmi_common_so.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqmi_common_so.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/libqmi_encdec.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqmi_encdec.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/vendor.qti.hardware.dsp@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.dsp@1.0.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/vendor.qti.hardware.vpp@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.vpp@1.1.so \
+    $(SM8250_COMMON_VENDOR_PATH)/lib64/vendor.qti.hardware.vpp@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.vpp@1.2.so \
     $(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/camera,$(TARGET_COPY_OUT_VENDOR)/camera) \
     $(filter-out %/camxoverridesettings.txt,$(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/etc/camera,$(TARGET_COPY_OUT_VENDOR)/etc/camera)) \
     $(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/lib64/camera,$(TARGET_COPY_OUT_VENDOR)/lib64/camera)
@@ -67,9 +75,7 @@ PRODUCT_COPY_FILES += \
 # libraries so they do not conflict with mainline libssc and sensors HAL.
 ALIOTH_CAMERA_LIB64_EXCLUDES := \
     libsensorcal.so \
-    libsensorslog.so \
     libsn100u_fw.so \
-    libsnsapi.so \
     libsns_device_mode_stub.so \
     libsnsdiaglog.so \
     libsns_fastRPC_util.so \
