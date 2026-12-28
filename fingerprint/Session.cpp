@@ -179,18 +179,19 @@ void Session::shutdownSensor() {
 
 bool Session::waitFingerDown(int cancelFd) {
     while (!mCancel.load()) {
-        mDevice->clearIrq();
         if (!mDevice->armFingerDown()) {
             ::usleep(50000);
             continue;
         }
-        int r = mDevice->waitIrq(500, cancelFd);
+        mDevice->clearIrq();
+        int r = mDevice->waitIrq(-1, cancelFd);
         if (r < 0) return false;  // cancelled
-        if (r == 0) continue;     // timeout
+        if (r == 0) continue;     // interrupted
         bool present = false;
         if (mDevice->qualifyFingerDown(&present) && present) {
             return true;
         }
+        ::usleep(50000);
     }
     return false;
 }
@@ -201,8 +202,8 @@ void Session::waitFingerUp(int cancelFd) {
         if (mDevice->checkFingerUp(&released) && released) {
             return;
         }
-        mDevice->clearIrq();
         mDevice->armFingerUp();
+        mDevice->clearIrq();
         int r = mDevice->waitIrq(100, cancelFd);
         if (r < 0) return;
     }
