@@ -39,6 +39,7 @@ BOARD_KERNEL_CMDLINE := \
     $(MAINLINE_QCOM_SOC_ANDROIDBOOT_PARAMS) \
     $(MAINLINE_QCOM_KERNEL_PARAMS) \
     androidboot.hardware=alioth \
+    androidboot.fpsensor=fpc \
     androidboot.usbcontroller=a600000.usb \
     androidboot.verifiedbootstate=orange \
     clk_ignore_unused \
