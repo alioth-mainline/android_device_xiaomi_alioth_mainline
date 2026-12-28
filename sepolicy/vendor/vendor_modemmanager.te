@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Stub type for device/mainline/qcom-common/sepolicy/vendor/vendor_modemmanager.te
+type vendor_modemmanager, domain;
