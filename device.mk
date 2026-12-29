@@ -40,7 +40,8 @@ TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
 TARGET_MEDIA_USE_CUSTOM_PROFILES := true
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
-    $(DEVICE_PATH)/media/media_codecs_performance_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_c2.xml
+    $(DEVICE_PATH)/media/media_codecs_performance_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_c2.xml \
+    $(DEVICE_PATH)/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml
 
 # Wi-Fi (QCA6390 ath11k WoWLAN & deep-sleep recovery templates; placed before
 # inheriting mainline/qcom-common so device configs win)
@@ -90,7 +91,6 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     hwservicemanager \
-    media_profiles_alioth.xml \
     libbundlewrapper \
     libreverbwrapper \
     libvisualizer \
