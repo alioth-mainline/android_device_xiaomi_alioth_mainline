@@ -32,7 +32,7 @@ on post-fs
 # without start_remoteproc.sh avoids tee/sed/realpath overhead (~390ms) so
 # hexagonrpcd-sdsp attaches well within SLPI's sns_registry init window.
 on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp_ready=0
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1; for r in /sys/class/remoteproc/remoteproc*; do read n < $$r/name; [ $$n = slpi ] && echo start > $$r/state && break; done"
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh /vendor/bin/init.alioth.slpi.sh
     wait /dev/fastrpc-sdsp 5
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd

@@ -28,3 +28,9 @@ sh_binary {
     src: "init.alioth.sdx55m.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.alioth.slpi.sh",
+    src: "init.alioth.slpi.sh",
+    vendor: true,
+}

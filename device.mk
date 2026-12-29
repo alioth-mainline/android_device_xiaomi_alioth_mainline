@@ -163,6 +163,7 @@ PRODUCT_PACKAGES += \
     fstab.alioth.vendor_ramdisk \
     init.alioth.rc \
     init.alioth.sdx55m.sh \
+    init.alioth.slpi.sh \
     init.recovery.alioth.rc \
     ueventd.alioth.rc
 
