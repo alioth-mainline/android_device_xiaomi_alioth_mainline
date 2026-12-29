@@ -740,11 +740,38 @@ int shimConfigureStreams(const struct camera3_device* device,
         state->last_settings.reset();
         state->last_physcam_settings.clear();
     }
-    int rc = state->orig_ops->configure_streams(device, stream_list);
-    if (rc == 0 && stream_list != nullptr && stream_list->streams != nullptr) {
+    // Hint CPU_READ_RARELY on IMPLEMENTATION_DEFINED output streams before
+    // configure_streams() so Xiaomi CHI / CamX disables UBWC (selecting linear
+    // NV12 format 3 instead of UBWCNV12 format 13 on PreviewVideo_IPE0).
+    // Restore the original CPU_READ bit afterward so BufferQueue still
+    // allocates fast uncached linear NV12 matching CamX's expected size.
+    constexpr uint32_t kSwReadMask = 0x0Fu;
+    constexpr uint32_t kSwReadRarely = 0x02u;
+    std::vector<bool> added_sw_read;
+    if (stream_list != nullptr && stream_list->streams != nullptr) {
+        added_sw_read.resize(stream_list->num_streams, false);
         for (uint32_t i = 0; i < stream_list->num_streams; ++i) {
             camera3_stream_t* s = stream_list->streams[i];
-            if (s != nullptr && (s->usage & kQtiUbwcUsageMask) != 0) {
+            if (s != nullptr && s->stream_type == CAMERA3_STREAM_OUTPUT &&
+                s->format == HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED &&
+                (s->usage & kSwReadMask) == 0) {
+                s->usage |= kSwReadRarely;
+                added_sw_read[i] = true;
+            }
+        }
+    }
+
+    int rc = state->orig_ops->configure_streams(device, stream_list);
+    if (stream_list != nullptr && stream_list->streams != nullptr) {
+        for (uint32_t i = 0; i < stream_list->num_streams; ++i) {
+            camera3_stream_t* s = stream_list->streams[i];
+            if (s == nullptr) {
+                continue;
+            }
+            if (i < added_sw_read.size() && added_sw_read[i]) {
+                s->usage &= ~kSwReadRarely;
+            }
+            if (rc == 0 && (s->usage & kQtiUbwcUsageMask) != 0) {
                 uint32_t orig_usage = s->usage;
                 s->usage &= ~static_cast<uint32_t>(kQtiUbwcUsageMask);
                 LOG(INFO) << "Stripped UBWC usage on camera stream[" << i << "] "
