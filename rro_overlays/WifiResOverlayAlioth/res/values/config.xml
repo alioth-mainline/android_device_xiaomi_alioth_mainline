@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- 5 GHz band support (QCA6390 ath11k_pci dual-band 2x2 DBS) -->
+    <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
+
+    <!-- QCA6390 ath11k has num_vdevs=3 (single STA + AP + P2P); do not advertise Multi-STA -->
+    <bool translatable="false" name="config_wifiMultiStaRestrictedConcurrencyEnabled">false</bool>
+
+    <!-- SoftAP band & channel capabilities -->
+    <bool translatable="false" name="config_wifiSoftap24ghzSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftap5ghzSupported">true</bool>
+    <string translatable="false" name="config_wifiSoftap2gChannelList">1-11</string>
+    <string translatable="false" name="config_wifiSoftap5gChannelList">36,40,44,48,149,153,157,161,165</string>
+
+    <!-- SoftAP ACS, WPA3-SAE, 802.11ac (Wi-Fi 5), and 802.11ax (Wi-Fi 6) -->
+    <bool translatable="false" name="config_wifi_softap_acs_supported">true</bool>
+    <bool translatable="false" name="config_wifi_softap_sae_supported">true</bool>
+    <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">true</bool>
+    <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
+    <bool name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
+    <bool name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
+    <!-- QCA6390 ath11k AP HE PHY caps do not support MU Beamformer -->
+    <bool name="config_wifiSoftapHeMuBeamformerSupported">false</bool>
+    <integer translatable="false" name="config_wifiHardwareSoftapMaxClientCount">32</integer>
+
+    <!-- Dual-band (2.4 + 5 GHz) Bridged SoftAP: standalone only (num_vdevs=3, #channels<=2) -->
+    <bool translatable="false" name="config_wifiBridgedSoftApSupported">true</bool>
+    <bool translatable="false" name="config_wifiStaWithBridgedSoftApConcurrencySupported">false</bool>
+    <bool translatable="false" name="config_wifiSoftapAutoUpgradeToBridgedConfigWhenSupported">false</bool>
+
+    <!-- 5 GHz Local-Only Hotspot (Quick Share / Android Auto) -->
+    <bool translatable="false" name="config_wifi_local_only_hotspot_5ghz">true</bool>
+
+    <!-- Dynamic country code updates & MAC randomization via IWifi HAL -->
+    <bool translatable="false" name="config_wifiSoftApDynamicCountryCodeUpdateSupported">true</bool>
+    <bool translatable="false" name="config_wifiStaDynamicCountryCodeUpdateSupported">true</bool>
+    <bool translatable="false" name="config_wifi_ap_mac_randomization_supported">true</bool>
+    <bool translatable="false" name="config_wifi_connected_mac_randomization_supported">true</bool>
+    <bool translatable="false" name="config_wifi_p2p_mac_randomization_supported">true</bool>
+
+    <!-- Do not append a random 4-digit suffix to the default hotspot SSID -->
+    <bool translatable="false" name="config_wifi_tether_random_ssid_append">false</bool>
+</resources>
