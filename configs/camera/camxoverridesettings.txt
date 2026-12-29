@@ -5,10 +5,16 @@
 # CamX override settings for Xiaomi POCO F3 (alioth, SM8250) on mainline Linux 7.4.
 #
 
-# Disable downstream CVP/FD HW engines and NCS sensor service until validated
+# Disable downstream CVP engine and NCS sensor service until validated
 disableCVPDriver=TRUE
-disableFDHWProcessing=TRUE
 enableNCSService=FALSE
+
+# Stock alioth MemPoolMgr / FD / recovery settings
+MPMSizeThresToDisableDelayedUnmap=0
+MPMForceDisableDelayedUnmap=TRUE
+raiserecoverysigabrt=FALSE
+FDFilterEngine=FD_Standard_ARM
+FDPreprocessing=GTM
 
 # Disable heavy debug/tuning dumps
 enable3ADebugData=FALSE

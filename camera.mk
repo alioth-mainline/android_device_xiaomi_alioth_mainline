@@ -19,7 +19,8 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64.alioth \
     libOpenCL_cpu \
-    libpiex_shim
+    libpiex_shim \
+    libqti-perfd-client
 
 # Vendor compat libraries required by stock CamX / CHI / feature2 / ArcSoft blobs
 PRODUCT_PACKAGES += \
