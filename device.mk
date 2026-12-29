@@ -19,10 +19,12 @@ TARGET_SUPPORTS_SUSPEND := true
 # Camera (Stock POCO F3 CamX / CHI over out-of-tree Titan 480 camera-kernel)
 TARGET_CAMERA_PROVIDER_HAL := none
 
-# Graphics (Adreno A650 hardware acceleration via Mesa Freedreno/Turnip + QTI sm8850 Gralloc)
+# Graphics (Adreno A650 hardware acceleration via Mesa Freedreno/Turnip Vulkan 1.4 + QTI sm8850 Gralloc)
 TARGET_GRAPHICS := mesa
 TARGET_GRAPHICS_ALLOCATOR_HAL := qti
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_4.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml
 
 # Health (real PM8150B charger + QCOM FG + DS28E16 battery in 7.4-rc3 kernel)
 TARGET_HEALTH_HAL := default-aidl
@@ -141,7 +143,10 @@ PRODUCT_PACKAGES += \
     task_profiles.alioth.json \
     vendor.qti.hardware.display.allocator-service \
     ApertureOverlayAlioth \
+    CarrierConfigOverlayAlioth \
     FrameworkResOverlayAlioth \
+    LineageSDKOverlayAlioth \
+    NfcOverlayAlioth \
     SettingsOverlayAlioth \
     SystemUIOverlayAlioth \
     WifiResOverlayAlioth
