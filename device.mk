@@ -89,6 +89,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     hwservicemanager \
+    media_profiles_alioth.xml \
     libbundlewrapper \
     libreverbwrapper \
     libvisualizer \
