@@ -17,24 +17,27 @@ on property:init.svc.vendor.sensors-mainline=running && property:vendor.remotepr
 on post-fs
     symlink /dev/dma_heap/system /dev/dma_heap/qcom,system
     symlink /dev/dma_heap/system-uncached /dev/dma_heap/qcom,system-uncached
+    # Ensure SLPI sensor registry directories are owned by system for hexagonrpcd-sdsp
+    mkdir /mnt/vendor/persist/sensors 0775 system system
+    mkdir /mnt/vendor/persist/sensors/registry 0775 system system
+    mkdir /mnt/vendor/persist/sensors/registry/registry 0775 system system
+    # Configure local QRTR node ID before remoteprocs and tqftpserv start
+    exec - root -- /vendor/bin/qrtr-cfg 1
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules --all=/vendor/etc/modules.load.normal
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules ath11k_pci
     trigger start_all_remoteproc
 
 # Boot SLPI and attach hexagonrpcd-sdsp-rootpd/sdsp in ONE atomic action after
-# start_all_remoteproc (CDSP/ADSP) and start_modem_services (qrtr-cfg, pd-mapper,
-# tqftpserv) are up. Running exec + hexagonrpcd in a single action block
-# guarantees zero init-queue gap between SLPI boot and FastRPC attach (previously
-# a separate on-property action could be delayed >1.4s, missing SLPI's sns_registry
-# attach window).
+# start_all_remoteproc (CDSP/ADSP) and tqftpserv are up. Starting SLPI directly
+# without start_remoteproc.sh avoids tee/sed/realpath overhead (~390ms) so
+# hexagonrpcd-sdsp attaches well within SLPI's sns_registry init window.
 on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp_ready=0
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 2"
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh /vendor/bin/init.mainline.qcom.start_remoteproc.sh slpi
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1; for r in /sys/class/remoteproc/remoteproc*; do read n < $r/name; [ $n = slpi ] && echo start > $r/state && break; done"
     wait /dev/fastrpc-sdsp 5
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd
     start vendor.hexagonrpcd-sdsp
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 2"
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1"
     setprop vendor.remoteproc.sdsp_ready 1
     start vendor.sensors-mainline
 
