@@ -2588,3 +2588,312 @@ pub unsafe extern "C" fn clGetContextInfo(
     }
     CL_SUCCESS
 }
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainDevice(_device: *mut _cl_device_id) -> cl_int {
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainContext(ctx: *mut _cl_context) -> cl_int {
+    if ctx.is_null() {
+        return CL_INVALID_CONTEXT;
+    }
+    // SAFETY: ctx is a valid context allocated by clCreateContext.
+    unsafe {
+        (*ctx).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainCommandQueue(q: *mut _cl_command_queue) -> cl_int {
+    if q.is_null() {
+        return CL_INVALID_COMMAND_QUEUE;
+    }
+    // SAFETY: q is a valid command queue allocated by clCreateCommandQueue.
+    unsafe {
+        (*q).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainProgram(p: *mut _cl_program) -> cl_int {
+    if p.is_null() {
+        return CL_INVALID_PROGRAM;
+    }
+    // SAFETY: p is a valid program allocated by clCreateProgram*.
+    unsafe {
+        (*p).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainKernel(k: *mut _cl_kernel) -> cl_int {
+    if k.is_null() {
+        return CL_INVALID_KERNEL;
+    }
+    // SAFETY: k is a valid kernel allocated by clCreateKernel.
+    unsafe {
+        (*k).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainMemObject(m: *mut _cl_mem) -> cl_int {
+    if m.is_null() {
+        return CL_INVALID_MEM_OBJECT;
+    }
+    // SAFETY: m is a valid mem object allocated by clCreateBuffer/Image.
+    unsafe {
+        (*m).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clRetainEvent(e: *mut _cl_event) -> cl_int {
+    if e.is_null() {
+        return CL_INVALID_EVENT;
+    }
+    // SAFETY: e is a valid event allocated by set_event.
+    unsafe {
+        (*e).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clCreateContextFromType(
+    props: *const cl_context_properties,
+    _device_type: cl_device_type,
+    pfn_notify: Option<unsafe extern "C" fn(*const c_char, *const c_void, usize, *mut c_void)>,
+    user_data: *mut c_void,
+    err: *mut cl_int,
+) -> *mut _cl_context {
+    // SAFETY: Forwarding to clCreateContext with null device list.
+    unsafe { clCreateContext(props, 0, ptr::null(), pfn_notify, user_data, err) }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clCreateCommandQueueWithProperties(
+    ctx: *mut _cl_context,
+    device: *mut _cl_device_id,
+    _props: *const cl_ulong,
+    err: *mut cl_int,
+) -> *mut _cl_command_queue {
+    // SAFETY: Forwarding to clCreateCommandQueue with default properties.
+    unsafe { clCreateCommandQueue(ctx, device, 0, err) }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clCreateSamplerWithProperties(
+    ctx: *mut _cl_context,
+    _props: *const cl_ulong,
+    err: *mut cl_int,
+) -> *mut _cl_sampler {
+    // SAFETY: Forwarding to clCreateSampler with default addressing/filter.
+    unsafe { clCreateSampler(ctx, CL_TRUE, 0, 0, err) }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clCreateBufferFromImageQCOM(
+    image: *mut _cl_mem,
+    _flags: cl_mem_flags,
+    errcode_ret: *mut cl_int,
+) -> *mut _cl_mem {
+    if image.is_null() {
+        if !errcode_ret.is_null() {
+            // SAFETY: Caller provided a valid errcode_ret pointer.
+            unsafe {
+                *errcode_ret = CL_INVALID_MEM_OBJECT;
+            }
+        }
+        return ptr::null_mut();
+    }
+    // SAFETY: Retain and return the underlying backing mem object.
+    unsafe {
+        (*image).refs.fetch_add(1, Ordering::AcqRel);
+    }
+    if !errcode_ret.is_null() {
+        // SAFETY: Caller provided a valid errcode_ret pointer.
+        unsafe {
+            *errcode_ret = CL_SUCCESS;
+        }
+    }
+    image
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clEnqueueMapBuffer(
+    _q: *mut _cl_command_queue,
+    buffer: *mut _cl_mem,
+    _blocking: cl_bool,
+    _map_flags: cl_map_flags,
+    offset: usize,
+    _size: usize,
+    _num_wait: cl_uint,
+    _wait_list: *const *mut _cl_event,
+    event: *mut *mut _cl_event,
+    err: *mut cl_int,
+) -> *mut c_void {
+    if buffer.is_null() {
+        if !err.is_null() {
+            // SAFETY: Caller provided a valid err pointer.
+            unsafe {
+                *err = CL_INVALID_MEM_OBJECT;
+            }
+        }
+        return ptr::null_mut();
+    }
+    // SAFETY: buffer is non-null.
+    let mem = unsafe { &*buffer };
+    if mem.base.is_null() || offset > mem.size {
+        if !err.is_null() {
+            // SAFETY: Caller provided a valid err pointer.
+            unsafe {
+                *err = CL_INVALID_VALUE;
+            }
+        }
+        return ptr::null_mut();
+    }
+    set_event(event);
+    if !err.is_null() {
+        // SAFETY: Caller provided a valid err pointer.
+        unsafe {
+            *err = CL_SUCCESS;
+        }
+    }
+    // SAFETY: offset <= mem.size within the backing allocation.
+    unsafe { mem.base.add(offset).cast::<c_void>() }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clEnqueueReadImage(
+    _q: *mut _cl_command_queue,
+    _image: *mut _cl_mem,
+    _blocking: cl_bool,
+    _origin: *const usize,
+    _region: *const usize,
+    _row_pitch: usize,
+    _slice_pitch: usize,
+    _ptr: *mut c_void,
+    _num_wait: cl_uint,
+    _wait_list: *const *mut _cl_event,
+    event: *mut *mut _cl_event,
+) -> cl_int {
+    set_event(event);
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clEnqueueCopyBufferRect(
+    _q: *mut _cl_command_queue,
+    _src_buffer: *mut _cl_mem,
+    _dst_buffer: *mut _cl_mem,
+    _src_origin: *const usize,
+    _dst_origin: *const usize,
+    _region: *const usize,
+    _src_row_pitch: usize,
+    _src_slice_pitch: usize,
+    _dst_row_pitch: usize,
+    _dst_slice_pitch: usize,
+    _num_wait: cl_uint,
+    _wait_list: *const *mut _cl_event,
+    event: *mut *mut _cl_event,
+) -> cl_int {
+    set_event(event);
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clEnqueueFillBuffer(
+    _q: *mut _cl_command_queue,
+    buffer: *mut _cl_mem,
+    pattern: *const c_void,
+    pattern_size: usize,
+    offset: usize,
+    size: usize,
+    _num_wait: cl_uint,
+    _wait_list: *const *mut _cl_event,
+    event: *mut *mut _cl_event,
+) -> cl_int {
+    if buffer.is_null() || pattern.is_null() || pattern_size == 0 {
+        return CL_INVALID_VALUE;
+    }
+    // SAFETY: buffer is non-null.
+    let mem = unsafe { &*buffer };
+    if !mem.base.is_null() && offset.saturating_add(size) <= mem.size {
+        let mut pos = 0usize;
+        while pos + pattern_size <= size {
+            // SAFETY: destination range is within mem.base..mem.size and pattern is valid.
+            unsafe {
+                ptr::copy_nonoverlapping(
+                    pattern.cast::<u8>(),
+                    mem.base.add(offset + pos),
+                    pattern_size,
+                );
+            }
+            pos += pattern_size;
+        }
+    }
+    set_event(event);
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetEventInfo(
+    _event: *mut _cl_event,
+    _param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    if !param_value.is_null() && param_value_size > 0 {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
+        unsafe {
+            ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
+        }
+    }
+    if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
+        unsafe {
+            *param_value_size_ret = std::mem::size_of::<cl_int>();
+        }
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetImageInfo(
+    _image: *mut _cl_mem,
+    _param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    if !param_value.is_null() && param_value_size > 0 {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
+        unsafe {
+            ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
+        }
+    }
+    if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
+        unsafe {
+            *param_value_size_ret = std::mem::size_of::<usize>();
+        }
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetExtensionFunctionAddressForPlatform(
+    _platform: *mut _cl_platform_id,
+    _func_name: *const c_char,
+) -> *mut c_void {
+    ptr::null_mut()
+}
