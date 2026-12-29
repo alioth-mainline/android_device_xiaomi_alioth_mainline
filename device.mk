@@ -168,7 +168,6 @@ $(call inherit-product, hardware/lineage/generic-ims/ims.mk)
 # Media (Venus V4L2 Codec2; h264/hevc/vp9 decode, concurrent_instances, and c2-poolmask
 # are already set by device/mainline/qcom-common)
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.v4l2_codec2.decoder.enable_ubwc=true \
     ro.vendor.v4l2_codec2.decoder.supported.vp8=true \
     ro.vendor.v4l2_codec2.encoder.supported.h264=true \
     ro.vendor.v4l2_codec2.encoder.supported.hevc=true
