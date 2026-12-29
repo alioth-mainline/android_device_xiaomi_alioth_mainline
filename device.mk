@@ -13,8 +13,8 @@ TARGET_INITIAL_BRINGUP := false
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 TARGET_HAS_IR := true
 TARGET_HAS_VIBRATOR := true
-# Temporarily disable s2idle until MHI poll-suspend & fastrpc freezer kernel fixes land
-TARGET_SUPPORTS_SUSPEND := false
+# Deep sleep (s2idle): fastrpc freezer fix, QCA6390 WoW/no-D3, DWC3 wakelock, camcc runtime PM
+TARGET_SUPPORTS_SUSPEND := true
 
 # Camera (Stock POCO F3 CamX / CHI over out-of-tree Titan 480 camera-kernel)
 TARGET_CAMERA_PROVIDER_HAL := none
