@@ -125,6 +125,7 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.alioth \
     android.hardware.gnss-service.kona \
     android.hardware.thermal-service.mainline \
+    bdaddr \
     com.android.hardware.radio.qmi \
     kona-gnss \
     libqdMetaData \
