@@ -1,3 +1,7 @@
+# Audio (built-in stereo speaker HPF & linked peak limiter)
+vendor.audio.mainline.speaker.hpf_hz=180
+vendor.audio.mainline.speaker.limiter_db=-1.5
+
 # Bluetooth & Device naming
 bluetooth.device.default_name=POCO F3
 bluetooth.hfp.software_datapath.enabled=true

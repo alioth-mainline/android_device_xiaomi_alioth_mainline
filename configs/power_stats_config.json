@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "device": "alioth_mainline",
+  "qcom_stats": {
+    "sysfs_dir": "/sys/devices/platform/soc@0/c3f0000.sram",
+    "tick_rate_hz": 19200000
+  },
+  "cpu_clusters": [
+    { "name": "CPU-Little", "cpu_index": 0 },
+    { "name": "CPU-Big", "cpu_index": 4 },
+    { "name": "CPU-Prime", "cpu_index": 7 }
+  ],
+  "devfreq_entities": [
+    {
+      "name": "GPU",
+      "sysfs_dir": "/sys/class/devfreq/3d00000.gpu"
+    },
+    {
+      "name": "UFS",
+      "sysfs_dir": "/sys/class/devfreq/1d84000.ufshc"
+    }
+  ]
+}
