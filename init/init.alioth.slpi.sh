@@ -7,7 +7,9 @@
 # hexagonrpcd-sdsp attaches within SLPI's sns_registry init window.
 #
 
-sleep 1
+# Wait for tqftpserv to finish its initial persist/sysfs scan (~1.0-1.5s)
+# before booting SLPI so sns_registry never races with tqftpserv startup.
+sleep 3
 for r in /sys/class/remoteproc/remoteproc*; do
     [ -r "$r/name" ] || continue
     read -r n < "$r/name"
