@@ -740,38 +740,11 @@ int shimConfigureStreams(const struct camera3_device* device,
         state->last_settings.reset();
         state->last_physcam_settings.clear();
     }
-    // Hint CPU_READ_RARELY on IMPLEMENTATION_DEFINED output streams before
-    // configure_streams() so Xiaomi CHI / CamX disables UBWC (selecting linear
-    // NV12 format 3 instead of UBWCNV12 format 13 on PreviewVideo_IPE0).
-    // Restore the original CPU_READ bit afterward so BufferQueue still
-    // allocates fast uncached linear NV12 matching CamX's expected size.
-    constexpr uint32_t kSwReadMask = 0x0Fu;
-    constexpr uint32_t kSwReadRarely = 0x02u;
-    std::vector<bool> added_sw_read;
-    if (stream_list != nullptr && stream_list->streams != nullptr) {
-        added_sw_read.resize(stream_list->num_streams, false);
-        for (uint32_t i = 0; i < stream_list->num_streams; ++i) {
-            camera3_stream_t* s = stream_list->streams[i];
-            if (s != nullptr && s->stream_type == CAMERA3_STREAM_OUTPUT &&
-                s->format == HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED &&
-                (s->usage & kSwReadMask) == 0) {
-                s->usage |= kSwReadRarely;
-                added_sw_read[i] = true;
-            }
-        }
-    }
-
     int rc = state->orig_ops->configure_streams(device, stream_list);
-    if (stream_list != nullptr && stream_list->streams != nullptr) {
+    if (rc == 0 && stream_list != nullptr && stream_list->streams != nullptr) {
         for (uint32_t i = 0; i < stream_list->num_streams; ++i) {
             camera3_stream_t* s = stream_list->streams[i];
-            if (s == nullptr) {
-                continue;
-            }
-            if (i < added_sw_read.size() && added_sw_read[i]) {
-                s->usage &= ~kSwReadRarely;
-            }
-            if (rc == 0 && (s->usage & kQtiUbwcUsageMask) != 0) {
+            if (s != nullptr && (s->usage & kQtiUbwcUsageMask) != 0) {
                 uint32_t orig_usage = s->usage;
                 s->usage &= ~static_cast<uint32_t>(kQtiUbwcUsageMask);
                 LOG(INFO) << "Stripped UBWC usage on camera stream[" << i << "] "
@@ -1010,4 +983,36 @@ extern "C" int __system_property_get(const char* name, char* value) {
         return 0;
     }
     return real_prop_get(name, value);
+}
+
+// Interpose CamX::ImageFormatUtils::GetFormat(GrallocProperties&, Format&) in
+// libcamximageformatutils.so. Xiaomi's PreviewVideo pipeline requests UBWC
+// (CamxFormatUBWCNV12 = 13 / CamxFormatUBWCNV124R = 14) for external camera3
+// streams, but Mesa Turnip / SurfaceFlinger and mainline qcom-venus V4L2
+// require linear NV12 (CamxFormatNV12 = 3). Rewriting UBWC NV12 formats to
+// linear NV12 here keeps CamX's expected buffer size aligned with the linear
+// NV12 buffers allocated by BufferQueue after UBWC usage flags are stripped.
+extern "C" int32_t shimCamxImageFormatUtilsGetFormat(void* gralloc_props,
+                                                     uint32_t* out_format) __asm__(
+        "_ZN4CamX16ImageFormatUtils9GetFormatERNS_17GrallocPropertiesERNS_6FormatE");
+
+extern "C" int32_t shimCamxImageFormatUtilsGetFormat(void* gralloc_props, uint32_t* out_format) {
+    using GetFormatFn = int32_t (*)(void*, uint32_t*);
+    static auto real_get_format = reinterpret_cast<GetFormatFn>(dlsym(
+            RTLD_NEXT,
+            "_ZN4CamX16ImageFormatUtils9GetFormatERNS_17GrallocPropertiesERNS_6FormatE"));
+    if (real_get_format == nullptr) {
+        return -EINVAL;
+    }
+    int32_t rc = real_get_format(gralloc_props, out_format);
+    constexpr uint32_t kCamxFormatNV12 = 3;
+    constexpr uint32_t kCamxFormatUBWCNV12 = 13;
+    constexpr uint32_t kCamxFormatUBWCNV124R = 14;
+    if (rc == 0 && out_format != nullptr &&
+        (*out_format == kCamxFormatUBWCNV12 || *out_format == kCamxFormatUBWCNV124R)) {
+        LOG(INFO) << "Downgraded CamX stream format " << *out_format
+                  << " (UBWCNV12) -> " << kCamxFormatNV12 << " (NV12)";
+        *out_format = kCamxFormatNV12;
+    }
+    return rc;
 }
