@@ -913,6 +913,29 @@ extern "C" int hw_get_module(const char* id, const struct hw_module_t** module) 
     return rc;
 }
 
+extern "C" void* dlopen(const char* filename, int flag) {
+    using DlopenFn = void* (*)(const char*, int);
+    static auto real_dlopen = reinterpret_cast<DlopenFn>(dlsym(RTLD_NEXT, "dlopen"));
+    if (real_dlopen == nullptr) {
+        return nullptr;
+    }
+    // libsymphony-cpu.so calls dlopen("libc.so") + dlsym("__system_property_get")
+    // to check ro.board.platform against its Snapdragon allowlist (which includes
+    // "kona" but not mainline "qcom"). Redirecting "libc.so" to the main
+    // executable handle ensures dlsym resolves our __system_property_get spoof
+    // while still exposing all libc.so symbols.
+    if (filename != nullptr &&
+        (std::strcmp(filename, "libc.so") == 0 ||
+         std::strcmp(filename, "/system/lib64/libc.so") == 0 ||
+         std::strcmp(filename, "/apex/com.android.runtime/lib64/bionic/libc.so") == 0)) {
+        void* self = real_dlopen(nullptr, flag);
+        if (self != nullptr) {
+            return self;
+        }
+    }
+    return real_dlopen(filename, flag);
+}
+
 extern "C" int __system_property_get(const char* name, char* value) {
     if (name != nullptr && value != nullptr &&
         std::strcmp(name, "ro.board.platform") == 0) {

@@ -75,7 +75,7 @@ PRODUCT_COPY_FILES += \
     $(SM8250_COMMON_VENDOR_PATH)/lib64/vendor.qti.hardware.vpp@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.vpp@1.2.so \
     $(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/camera,$(TARGET_COPY_OUT_VENDOR)/camera) \
     $(filter-out %/camxoverridesettings.txt,$(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/etc/camera,$(TARGET_COPY_OUT_VENDOR)/etc/camera)) \
-    $(filter-out %/com.mi.node.aiasd.so %/com.xiaomi.node.tracker.so,$(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/lib64/camera,$(TARGET_COPY_OUT_VENDOR)/lib64/camera))
+    $(call find-copy-subdir-files,*,$(ALIOTH_VENDOR_PATH)/lib64/camera,$(TARGET_COPY_OUT_VENDOR)/lib64/camera)
 
 # Copy 64-bit vendor camera shared libraries while excluding sensor/SSC/NFC/ultrasound
 # libraries so they do not conflict with mainline libssc and sensors HAL.
