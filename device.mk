@@ -37,6 +37,7 @@ TARGET_POWER_HAL := perfmgr-lineage
 # H.264/HEVC encoder + VP8 decoder entries win over qcom-common's decoder-only XML.
 TARGET_MEDIA_C2_HAL := v4l2_codec2
 TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
+TARGET_MEDIA_USE_CUSTOM_PROFILES := true
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
     $(DEVICE_PATH)/media/media_codecs_performance_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_c2.xml
