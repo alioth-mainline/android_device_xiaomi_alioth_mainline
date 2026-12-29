@@ -42,7 +42,7 @@ vendor.remoteproc.slpi.ignore=1
 # Sensors (SLPI via libssc + hexagonrpcd-sdsp + hexagonrpcd-sdsp-rootpd)
 vendor.sensors.backends=libssc,iio
 vendor.sensors.wait_for_sensors=5
-vendor.sensors.wait_for_sensors_timeout_ms=15000
+vendor.sensors.wait_for_sensors_timeout_ms=30000
 vendor.sensors.composite.light_proximity.enabled=true
 vendor.sensors.composite.light_proximity.near_lux=0.5
 vendor.sensors.composite.light_proximity.far_lux=2.0

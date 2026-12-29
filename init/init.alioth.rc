@@ -34,7 +34,7 @@ on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd
     start vendor.hexagonrpcd-sdsp
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1"
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 2"
     setprop vendor.remoteproc.sdsp_ready 1
     start vendor.sensors-mainline
 
