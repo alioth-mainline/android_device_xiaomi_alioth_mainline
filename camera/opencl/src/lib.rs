@@ -2513,6 +2513,7 @@ pub unsafe extern "C" fn clCreateSubBuffer(
     errcode_ret: *mut cl_int,
 ) -> *mut _cl_mem {
     if !errcode_ret.is_null() {
+        // SAFETY: Caller provided a valid errcode_ret pointer.
         unsafe {
             *errcode_ret = CL_INVALID_VALUE;
         }
@@ -2534,6 +2535,7 @@ pub unsafe extern "C" fn clCreateImage3D(
     errcode_ret: *mut cl_int,
 ) -> *mut _cl_mem {
     if !errcode_ret.is_null() {
+        // SAFETY: Caller provided a valid errcode_ret pointer.
         unsafe {
             *errcode_ret = CL_INVALID_VALUE;
         }
@@ -2550,11 +2552,13 @@ pub unsafe extern "C" fn clGetCommandQueueInfo(
     param_value_size_ret: *mut usize,
 ) -> cl_int {
     if !param_value.is_null() && param_value_size > 0 {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
         unsafe {
             ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
         }
     }
     if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
         unsafe {
             *param_value_size_ret = std::mem::size_of::<usize>();
         }
@@ -2571,11 +2575,13 @@ pub unsafe extern "C" fn clGetContextInfo(
     param_value_size_ret: *mut usize,
 ) -> cl_int {
     if !param_value.is_null() && param_value_size > 0 {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
         unsafe {
             ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
         }
     }
     if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
         unsafe {
             *param_value_size_ret = std::mem::size_of::<usize>();
         }
