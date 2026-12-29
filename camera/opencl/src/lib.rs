@@ -2389,3 +2389,53 @@ pub unsafe extern "C" fn clGetEventProfilingInfo(
     }
     CL_SUCCESS
 }
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetPlatformInfo(
+    _platform: *mut _cl_platform_id,
+    param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    let text: &[u8] = match param_name {
+        0x0900 => b"FULL_PROFILE\0",                                     // CL_PLATFORM_PROFILE
+        0x0901 => b"OpenCL 2.0 QUALCOMM build: commit #0000000\0",       // CL_PLATFORM_VERSION
+        0x0902 => b"QUALCOMM Snapdragon(TM)\0",                          // CL_PLATFORM_NAME
+        0x0903 => b"QUALCOMM\0",                                         // CL_PLATFORM_VENDOR
+        0x0904 => b"cl_khr_fp16 cl_qcom_ion_host_ptr\0",                 // CL_PLATFORM_EXTENSIONS
+        _ => b"\0",
+    };
+    if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
+        unsafe {
+            *param_value_size_ret = text.len();
+        }
+    }
+    if !param_value.is_null() && param_value_size > 0 {
+        let copy_len = text.len().min(param_value_size);
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
+        unsafe {
+            ptr::copy_nonoverlapping(text.as_ptr(), param_value.cast::<u8>(), copy_len);
+        }
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clEnqueueWriteImage(
+    _queue: *mut _cl_command_queue,
+    _image: *mut _cl_mem,
+    _blocking_write: cl_bool,
+    _origin: *const usize,
+    _region: *const usize,
+    _input_row_pitch: usize,
+    _input_slice_pitch: usize,
+    _ptr: *const c_void,
+    _num_events_in_wait_list: cl_uint,
+    _event_wait_list: *const *mut _cl_event,
+    event: *mut *mut _cl_event,
+) -> cl_int {
+    set_event(event);
+    CL_SUCCESS
+}

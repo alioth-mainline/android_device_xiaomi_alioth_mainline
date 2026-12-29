@@ -912,3 +912,22 @@ extern "C" int hw_get_module(const char* id, const struct hw_module_t** module) 
     }
     return rc;
 }
+
+extern "C" int __system_property_get(const char* name, char* value) {
+    if (name != nullptr && value != nullptr &&
+        std::strcmp(name, "ro.board.platform") == 0) {
+        static constexpr char kPlatform[] = "kona";
+        std::memcpy(value, kPlatform, sizeof(kPlatform));
+        return static_cast<int>(sizeof(kPlatform) - 1);
+    }
+    using PropGetFn = int (*)(const char*, char*);
+    static auto real_prop_get =
+            reinterpret_cast<PropGetFn>(dlsym(RTLD_NEXT, "__system_property_get"));
+    if (real_prop_get == nullptr) {
+        if (value != nullptr) {
+            value[0] = '\0';
+        }
+        return 0;
+    }
+    return real_prop_get(name, value);
+}
