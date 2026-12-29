@@ -18,3 +18,8 @@ PRODUCT_DEVICE := alioth_mainline
 PRODUCT_BRAND := POCO
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_MODEL := POCO F3
+
+# Expose standard alioth device name in Build.DEVICE so stock apps like
+# MiuiCamera resolve com.mi.device.Alioth and device_features/alioth.xml.
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceName=alioth
