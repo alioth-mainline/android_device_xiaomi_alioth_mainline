@@ -9,7 +9,8 @@
 disableCVPDriver=TRUE
 enableNCSService=FALSE
 
-# Stock alioth MemPoolMgr / FD / recovery settings
+# Stock alioth MemPoolMgr / FD / multi-camera / recovery settings
+multiCameraEnable=TRUE
 MPMSizeThresToDisableDelayedUnmap=0
 MPMForceDisableDelayedUnmap=TRUE
 raiserecoverysigabrt=FALSE
