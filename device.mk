@@ -93,6 +93,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 $(call inherit-product, $(DEVICE_PATH)/audio/dolby.mk)
 $(call inherit-product, $(DEVICE_PATH)/camera.mk)
+$(call inherit-product, device/xiaomi/alioth-miuicamera/device.mk)
 
 # Boot animation
 TARGET_SCREEN_WIDTH := 1080

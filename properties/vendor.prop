@@ -8,7 +8,7 @@ bluetooth.hfp.software_datapath.enabled=true
 bluetooth.sco.managed_by_audio=true
 
 # Camera (stock CamX / CHI over mainline Linux 7.4)
-vendor.camera.aux.packagelist=org.lineageos.aperture,com.agc.ncam92,com.agc.gcam111
+vendor.camera.aux.packagelist=com.android.camera,org.lineageos.aperture,com.agc.ncam92,com.agc.gcam111
 
 # Fingerprint (FPC1540 side-mounted capacitive sensor)
 ro.hardware.fingerprint=fpc

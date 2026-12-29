@@ -171,3 +171,6 @@ DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/manifest_camera.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/dolby/dolby_framework_matrix.xml
+
+# MIUI Camera
+include device/xiaomi/alioth-miuicamera/BoardConfig.mk
