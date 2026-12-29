@@ -5,3 +5,7 @@
 
 # QTI Gralloc/IMapper5 inside v4l2_codec2 reads /sys/devices/soc0/soc_id
 r_dir_file(mediacodec, vendor_sysfs_soc_info)
+
+# Linux 7.4 enables SELinux memfd_class; allow v4l2_codec2 (mediacodec) to
+# access app-created Codec2 FMQ MessageQueue memfds (sys.use_memfd=true).
+allow mediacodec appdomain:memfd_file { getattr map read write };
