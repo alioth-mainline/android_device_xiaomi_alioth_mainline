@@ -3,11 +3,8 @@ bluetooth.device.default_name=POCO F3
 bluetooth.hfp.software_datapath.enabled=true
 bluetooth.sco.managed_by_audio=true
 
-# Camera (mainline camera provider HAL)
-vendor.camera.device.s5k3t2.rotation=90
-vendor.camera.device.imx582.focal_length=4.71
-vendor.camera.device.imx355.focal_length=2.82
-vendor.camera.device.s5k5e9.focal_length=9.42
+# Camera (stock CamX / CHI over mainline Linux 7.4)
+vendor.camera.aux.packagelist=org.lineageos.aperture,com.agc.ncam92,com.agc.gcam111
 
 # Fingerprint (FPC1540 side-mounted capacitive sensor)
 ro.hardware.fingerprint=fpc

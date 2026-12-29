@@ -74,6 +74,19 @@ namespace {
 using gralloc::BufferInfo;
 using gralloc::BufferManager;
 
+// Mesa Turnip / Skia RenderEngine cannot import QTI UBWC YUV (NV12_UBWC) as an
+// external Vulkan texture, causing SurfaceFlinger to abort in
+// GaneshBackendTexture on video preview streams. Strip QTI private UBWC usage
+// bits on camera streams so BufferQueue and CamX agree on linear NV12.
+static constexpr uint64_t kQtiUbwcUsageMask =
+        static_cast<uint64_t>(GRALLOC_USAGE_PRIVATE_ALLOC_UBWC) |
+        static_cast<uint64_t>(GRALLOC_USAGE_PRIVATE_ALLOC_UBWC_PI) |
+        static_cast<uint64_t>(GRALLOC_USAGE_PRIVATE_ALLOC_UBWC_4R);
+
+static inline uint64_t stripUbwcUsage(uint64_t usage) {
+    return usage & ~kQtiUbwcUsageMask;
+}
+
 static mapper3::Error toMapper3Error(gralloc::Error err) {
     switch (err) {
         case gralloc::Error::NONE:
@@ -160,6 +173,7 @@ class ShimQtiMapperExtensions : public qext11::IQtiMapperExtensions {
     Return<void> calculateBufferAttributes(int32_t width, int32_t height, int32_t format,
                                            uint64_t usage,
                                            calculateBufferAttributes_cb hidl_cb) override {
+        usage = stripUbwcUsage(usage);
         auto err = qext10::Error::NONE;
         unsigned int alignedw = 0;
         unsigned int alignedh = 0;
@@ -221,6 +235,7 @@ class ShimQtiMapperExtensions : public qext11::IQtiMapperExtensions {
 
     Return<void> getCustomFormatFlags(int32_t format, uint64_t usage,
                                       getCustomFormatFlags_cb hidl_cb) override {
+        usage = stripUbwcUsage(usage);
         uint64_t priv_flags = 0;
         int32_t custom_format = format;
         auto err = qext10::Error::NONE;
@@ -372,6 +387,8 @@ class ShimQtiMapperExtensions : public qext11::IQtiMapperExtensions {
         int plane_count = 0;
         uint32_t size = 0;
 
+        usage = stripUbwcUsage(usage);
+        flags &= ~static_cast<uint64_t>(qtigralloc::PRIV_FLAGS_UBWC_ALIGNED);
         int custom_format = gralloc::GetImplDefinedFormat(usage, format);
         BufferInfo info(width, height, custom_format, usage);
 
@@ -723,7 +740,20 @@ int shimConfigureStreams(const struct camera3_device* device,
         state->last_settings.reset();
         state->last_physcam_settings.clear();
     }
-    return state->orig_ops->configure_streams(device, stream_list);
+    int rc = state->orig_ops->configure_streams(device, stream_list);
+    if (rc == 0 && stream_list != nullptr && stream_list->streams != nullptr) {
+        for (uint32_t i = 0; i < stream_list->num_streams; ++i) {
+            camera3_stream_t* s = stream_list->streams[i];
+            if (s != nullptr && (s->usage & kQtiUbwcUsageMask) != 0) {
+                uint32_t orig_usage = s->usage;
+                s->usage &= ~static_cast<uint32_t>(kQtiUbwcUsageMask);
+                LOG(INFO) << "Stripped UBWC usage on camera stream[" << i << "] "
+                          << s->width << "x" << s->height << " fmt=" << s->format
+                          << " usage=0x" << std::hex << orig_usage << "->0x" << s->usage;
+            }
+        }
+    }
+    return rc;
 }
 
 int shimProcessCaptureRequest(const struct camera3_device* device,
