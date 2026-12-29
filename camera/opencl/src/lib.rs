@@ -2439,3 +2439,146 @@ pub unsafe extern "C" fn clEnqueueWriteImage(
     set_event(event);
     CL_SUCCESS
 }
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetDeviceImageInfoQCOM(
+    _device: *mut _cl_device_id,
+    _image_width: usize,
+    _image_height: usize,
+    _image_format: *const c_void,
+    _param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    if !param_value.is_null() && param_value_size > 0 {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
+        unsafe {
+            ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
+        }
+    }
+    if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
+        unsafe {
+            *param_value_size_ret = std::mem::size_of::<usize>();
+        }
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetKernelWorkGroupInfo(
+    _kernel: *mut _cl_kernel,
+    _device: *mut _cl_device_id,
+    param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    let val: usize = match param_name {
+        0x11B0 => 256, // CL_KERNEL_WORK_GROUP_SIZE
+        0x11B3 => 32,  // CL_KERNEL_PREFERRED_WORK_GROUP_SIZE_MULTIPLE
+        _ => 0,
+    };
+    if !param_value.is_null() && param_value_size >= std::mem::size_of::<usize>() {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
+        unsafe {
+            ptr::copy_nonoverlapping(
+                (&val as *const usize).cast::<u8>(),
+                param_value.cast::<u8>(),
+                std::mem::size_of::<usize>(),
+            );
+        }
+    } else if !param_value.is_null() && param_value_size > 0 {
+        // SAFETY: Caller guarantees param_value is writable for param_value_size bytes.
+        unsafe {
+            ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
+        }
+    }
+    if !param_value_size_ret.is_null() {
+        // SAFETY: Caller provided a valid output pointer.
+        unsafe {
+            *param_value_size_ret = std::mem::size_of::<usize>();
+        }
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clCreateSubBuffer(
+    _buffer: *mut _cl_mem,
+    _flags: cl_mem_flags,
+    _buffer_create_type: cl_uint,
+    _buffer_create_info: *const c_void,
+    errcode_ret: *mut cl_int,
+) -> *mut _cl_mem {
+    if !errcode_ret.is_null() {
+        unsafe {
+            *errcode_ret = CL_INVALID_VALUE;
+        }
+    }
+    ptr::null_mut()
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clCreateImage3D(
+    _context: *mut _cl_context,
+    _flags: cl_mem_flags,
+    _image_format: *const c_void,
+    _image_width: usize,
+    _image_height: usize,
+    _image_depth: usize,
+    _image_row_pitch: usize,
+    _image_slice_pitch: usize,
+    _host_ptr: *mut c_void,
+    errcode_ret: *mut cl_int,
+) -> *mut _cl_mem {
+    if !errcode_ret.is_null() {
+        unsafe {
+            *errcode_ret = CL_INVALID_VALUE;
+        }
+    }
+    ptr::null_mut()
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetCommandQueueInfo(
+    _command_queue: *mut _cl_command_queue,
+    _param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    if !param_value.is_null() && param_value_size > 0 {
+        unsafe {
+            ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
+        }
+    }
+    if !param_value_size_ret.is_null() {
+        unsafe {
+            *param_value_size_ret = std::mem::size_of::<usize>();
+        }
+    }
+    CL_SUCCESS
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn clGetContextInfo(
+    _context: *mut _cl_context,
+    _param_name: cl_uint,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int {
+    if !param_value.is_null() && param_value_size > 0 {
+        unsafe {
+            ptr::write_bytes(param_value.cast::<u8>(), 0, param_value_size);
+        }
+    }
+    if !param_value_size_ret.is_null() {
+        unsafe {
+            *param_value_size_ret = std::mem::size_of::<usize>();
+        }
+    }
+    CL_SUCCESS
+}
