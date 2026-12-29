@@ -124,16 +124,23 @@ BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 9122611200 # (BOARD_SUPER_PARTITION_SIZE - 
 $(foreach p, $(DLKM_PARTITIONS), \
     $(eval BOARD_USES_$(call to-upper, $(p))IMAGE := true))
 
-$(foreach p, $(call to-upper, $(ALL_PARTITIONS)), \
+$(foreach p, $(call to-upper, $(SSI_PARTITIONS)), \
     $(eval BOARD_$(p)IMAGE_EXTFS_INODE_COUNT := -1) \
-    $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := ext4) \
-    $(eval BOARD_$(p)IMAGE_PARTITION_RESERVED_SIZE := 67108864) \
+    $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := ext4))
+
+$(foreach p, $(call to-upper, $(TREBLE_PARTITIONS) $(DLKM_PARTITIONS)), \
+    $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := erofs))
+
+$(foreach p, $(call to-upper, $(ALL_PARTITIONS)), \
     $(eval TARGET_COPY_OUT_$(p) := $(call to-lower, $(p))))
 
+BOARD_EROFS_COMPRESSOR := lz4hc,9
+
 # Reserve extra space on SSI partitions for GApps (NikGApps / MindTheGapps)
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 614400000
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 134217728
-BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 134217728
+# while keeping total slot size well under half of super for dm-snapshot VAB OTA.
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 471859200
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 67108864
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 67108864
 
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
