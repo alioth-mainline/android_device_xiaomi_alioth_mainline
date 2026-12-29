@@ -998,9 +998,28 @@ extern "C" int32_t shimCamxImageFormatUtilsGetFormat(void* gralloc_props,
 
 extern "C" int32_t shimCamxImageFormatUtilsGetFormat(void* gralloc_props, uint32_t* out_format) {
     using GetFormatFn = int32_t (*)(void*, uint32_t*);
-    static auto real_get_format = reinterpret_cast<GetFormatFn>(dlsym(
-            RTLD_NEXT,
-            "_ZN4CamX16ImageFormatUtils9GetFormatERNS_17GrallocPropertiesERNS_6FormatE"));
+    static GetFormatFn real_get_format = []() -> GetFormatFn {
+        constexpr const char* kSym =
+                "_ZN4CamX16ImageFormatUtils9GetFormatERNS_17GrallocPropertiesERNS_6FormatE";
+        auto fn = reinterpret_cast<GetFormatFn>(dlsym(RTLD_NEXT, kSym));
+        if (fn != nullptr) {
+            return fn;
+        }
+        void* handle = dlopen("/vendor/lib64/libcamximageformatutils.so", RTLD_NOW | RTLD_NOLOAD);
+        if (handle == nullptr) {
+            handle = dlopen("/vendor/lib64/libcamximageformatutils.so", RTLD_NOW);
+        }
+        if (handle == nullptr) {
+            LOG(ERROR) << "Failed to open libcamximageformatutils.so: "
+                       << (dlerror() ?: "unknown");
+            return nullptr;
+        }
+        fn = reinterpret_cast<GetFormatFn>(dlsym(handle, kSym));
+        if (fn == nullptr) {
+            LOG(ERROR) << "Failed to resolve " << kSym << " from libcamximageformatutils.so";
+        }
+        return fn;
+    }();
     if (real_get_format == nullptr) {
         return -EINVAL;
     }
