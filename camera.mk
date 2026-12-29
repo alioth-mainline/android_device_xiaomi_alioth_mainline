@@ -9,6 +9,11 @@
 ALIOTH_VENDOR_PATH := vendor/xiaomi/alioth/proprietary/vendor
 SM8250_COMMON_VENDOR_PATH := vendor/xiaomi/sm8250-common/proprietary/vendor
 
+# Pin camera HAL module lookup to camera.qcom.so even when camhidl_shim
+# reports ro.board.platform=kona to Xiaomi Symphony/QSPOWER libraries.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.camera=qcom
+
 # Camera provider HAL (HIDL 2.4 legacy/0 with in-process mapper/postproc shim) + CPU OpenCL
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
