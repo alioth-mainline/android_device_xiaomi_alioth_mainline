@@ -175,7 +175,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 # Wi-Fi (mainline ath11k_pci QCA6390 via pure-nl80211 IWifi AIDL HAL)
 # QCA6390 ath11k hw_params: total <= 3 vdevs, <= 2 concurrent channels.
 # STA + AP + P2P fits in 3 vdevs; standalone dual-band AP_BRIDGED fits in 2 vdevs/2 channels.
-BOARD_WLAN_DEVICE := desktop
 WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}, {{P2P}, 1}},{{{AP_BRIDGED}, 1}}
 
 # MIUI Camera
