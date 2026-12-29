@@ -11,8 +11,11 @@ SM8250_COMMON_VENDOR_PATH := vendor/xiaomi/sm8250-common/proprietary/vendor
 
 # Pin camera HAL module lookup to camera.qcom.so even when camhidl_shim
 # reports ro.board.platform=kona to Xiaomi Symphony/QSPOWER libraries.
+# Bypass ArcSoft Super Low Light RAW GPU/HVX processing on mainline so
+# Night mode saves frames cleanly without proprietary Adreno OpenCL/CDSP.
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.hardware.camera=qcom
+    ro.hardware.camera=qcom \
+    persist.vendor.camera.sll.bypass=1
 
 # Camera provider HAL (HIDL 2.4 legacy/0 with in-process mapper/postproc shim) + CPU OpenCL
 PRODUCT_PACKAGES += \
