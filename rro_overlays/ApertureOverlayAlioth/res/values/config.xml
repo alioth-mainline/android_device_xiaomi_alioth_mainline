@@ -6,4 +6,18 @@
 <resources>
     <!-- Enable auxiliary cameras selector (ultrawide and macro lenses). -->
     <bool name="config_enableAuxCameras">true</bool>
+
+    <!-- Ignore Xiaomi logical multi-camera IDs (sat, bokeh, vt, front_vt) -->
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+
+    <!-- Match downstream alioth high-framerate video profiles -->
+    <string-array name="config_additionalVideoConfigurations">
+        <item>0</item> <item>sd|hd|fhd</item> <item>60|120</item>
+        <item>1</item> <item>sd|hd|fhd</item> <item>60</item>
+    </string-array>
 </resources>
