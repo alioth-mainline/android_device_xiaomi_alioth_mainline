@@ -43,8 +43,11 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/media/media_codecs_performance_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_c2.xml \
     $(DEVICE_PATH)/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml
 
-# Wi-Fi (QCA6390 ath11k WoWLAN & deep-sleep recovery templates; placed before
-# inheriting mainline/qcom-common so device configs win)
+# Wi-Fi (QCA6390 ath11k WoWLAN & deep-sleep recovery templates + pure-nl80211 IWifi AIDL HAL;
+# placed before inheriting mainline/qcom-common so device configs win)
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service
+
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
