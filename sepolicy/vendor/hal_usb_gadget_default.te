@@ -3,4 +3,4 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-r_dir_file(hal_usb_gadget_default, vendor_sysfs_usb)
+r_dir_file(hal_usb_gadget_default, vendor_sysfs_dwc3_usb)

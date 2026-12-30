@@ -61,4 +61,4 @@ genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/host0/target0:0:0/0:0:0:4/b
 genfscon sysfs /devices/platform/soc@0/1d84000.ufshc/host0/target0:0:0/0:0:0:5/block					u:object_r:sysfs_devices_block:s0
 
 # USB
-genfscon sysfs /devices/platform/soc@0/a6f8800.usb									u:object_r:vendor_sysfs_usb:s0
+genfscon sysfs /devices/platform/soc@0/a6f8800.usb									u:object_r:vendor_sysfs_dwc3_usb:s0
