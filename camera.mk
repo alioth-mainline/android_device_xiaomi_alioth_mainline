@@ -14,12 +14,11 @@ SM8250_COMMON_VENDOR_PATH := vendor/xiaomi/sm8250-common/proprietary/vendor
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.camera=qcom
 
-# Camera provider HAL (HIDL 2.4 legacy/0 with in-process mapper/postproc shim) + OpenCL (CPU + clvk)
+# Camera provider HAL (HIDL 2.4 legacy/0 with in-process mapper/postproc shim) + CPU OpenCL
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64.alioth \
     libOpenCL_cpu \
-    libclvk_alioth \
     libpiex_shim \
     libqti-perfd-client
 
