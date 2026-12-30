@@ -9,7 +9,6 @@ genfscon sysfs /devices/platform/battery-id/power_supply/battery-id/wakeup4					
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:charger@1000/power_supply		u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:fuel-gauge@4000/power_supply	u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:fuel-gauge@4000/power_supply/qcom-battery/wakeup5	u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply		u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/wakeup12	u:object_r:sysfs_wakeup:s0
 
 # Devfreq (GPU & UFS for libperfmgr Power HAL / PowerStats HAL)
