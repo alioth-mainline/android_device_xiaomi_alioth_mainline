@@ -30,7 +30,7 @@ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmi
 genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-04/c440000.spmi:pmic@4:adc@3100/iio:device2		u:object_r:vendor_sysfs_iio:s0
 
 # PCIe (SDX55M 5G modem) & WWAN
-genfscon sysfs /class/wwan												u:object_r:vendor_sysfs_wwan:s0
+genfscon sysfs /class/wwan												u:object_r:vendor_sysfs_mhi_wwan:s0
 genfscon sysfs /devices/platform/soc@0/1c10000.pcie									u:object_r:vendor_sysfs_sdx55m_pcie:s0
 genfscon sysfs /devices/platform/soc@0/1c10000.pcie/pci0002:00/0002:00:00.0/0002:01:00.0/mhi0/wakeup			u:object_r:sysfs_wakeup:s0
 
