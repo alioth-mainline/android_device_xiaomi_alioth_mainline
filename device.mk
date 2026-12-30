@@ -5,6 +5,9 @@
 
 DEVICE_PATH := device/xiaomi/alioth_mainline
 
+# Preauthorize the bringup PC on debuggable builds.
+PRODUCT_ADB_KEYS += $(DEVICE_PATH)/configs/adbkey.pub
+
 # A/B (must be set before inheriting mainline/qcom-common so A/B OTA & Boot HAL are enabled)
 AB_OTA_UPDATER := true
 
