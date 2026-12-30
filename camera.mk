@@ -19,7 +19,7 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64.alioth \
     libOpenCL_cpu \
-    libclvk \
+    libclvk_prebuilt \
     libpiex_shim \
     libqti-perfd-client
 
