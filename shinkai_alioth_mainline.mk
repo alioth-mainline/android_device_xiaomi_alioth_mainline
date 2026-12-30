@@ -25,10 +25,3 @@ PRODUCT_MODEL := POCO F3
 # MiuiCamera resolve com.mi.device.Alioth and device_features/alioth.xml.
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceName=alioth
-
-# Android 17 QPR2 (26Q4) netd.c gates 7.3+ BPF programs on API >= 27Q2,
-# leaving (kernel 7.4, API 26Q4) with no matching ingress/egress/sockopt
-# programs and triggering reboot,netd1shot-fail. Override BPF kver to
-# 6.18.9 LTS so NetBpfLoad loads the 6.12.75..7.3 QPR2 BPF programs.
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.bpf.kver_override=6.18.9
