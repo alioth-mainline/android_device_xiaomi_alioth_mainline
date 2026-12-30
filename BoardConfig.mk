@@ -184,5 +184,5 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 # STA + AP + P2P fits in 3 vdevs; standalone dual-band AP_BRIDGED fits in 2 vdevs/2 channels.
 WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}, {{P2P}, 1}},{{{AP_BRIDGED}, 1}}
 
-# MIUI Camera
-include device/xiaomi/alioth-miuicamera/BoardConfig.mk
+# MIUI Camera (optional; falls back to Aperture when tree is absent)
+-include device/xiaomi/alioth-miuicamera/BoardConfig.mk
