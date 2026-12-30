@@ -45,9 +45,6 @@ PRODUCT_COPY_FILES += \
 
 # Wi-Fi (QCA6390 ath11k WoWLAN & deep-sleep recovery templates; placed before
 # inheriting mainline/qcom-common so device configs win)
-PRODUCT_PACKAGES += \
-    android.hardware.wifi-service
-
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
@@ -108,7 +105,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 $(call inherit-product, $(DEVICE_PATH)/audio/dolby.mk)
 $(call inherit-product, $(DEVICE_PATH)/camera.mk)
-$(call inherit-product, device/xiaomi/alioth-miuicamera/device.mk)
+$(call inherit-product-if-exists, device/xiaomi/alioth-miuicamera/device.mk)
 
 # Boot animation
 TARGET_SCREEN_WIDTH := 1080
