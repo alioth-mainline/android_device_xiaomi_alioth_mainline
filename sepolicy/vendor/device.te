@@ -6,4 +6,3 @@
 type vendor_fpc_device, dev_type;
 type vendor_persist_block_device, dev_type;
 type vendor_synx_device, dev_type;
-type vendor_wwan_device, dev_type;

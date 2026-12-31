@@ -11,5 +11,3 @@ type vendor_sysfs_devfreq, fs_type, sysfs_type;
 type vendor_sysfs_graphics, fs_type, sysfs_type;
 type vendor_sysfs_qcom_stats, fs_type, sysfs_type;
 type vendor_sysfs_sdx55m_pcie, fs_type, sysfs_type;
-type vendor_sysfs_usb, fs_type, sysfs_type;
-type vendor_sysfs_wwan, fs_type, sysfs_type;
