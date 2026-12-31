@@ -38,7 +38,7 @@
       "match_exact": "pm8150-thermal",
       "sensor_type": "SKIN",
       "hysteresis_c": 1.5,
-      "hot_thresholds": [null, 55.0, 62.0, 70.0, 78.0, 86.0, 95.0]
+      "hot_thresholds": [null, 65.0, 72.0, 80.0, 88.0, 96.0, 105.0]
     },
     {
       "match_exact": "pm8150l-thermal",
