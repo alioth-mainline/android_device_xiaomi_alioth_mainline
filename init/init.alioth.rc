@@ -27,6 +27,13 @@ on post-fs
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules ath11k_pci
     trigger start_all_remoteproc
 
+# SM8250 uses an external SDX55M PCIe modem and does not run vendor.rmtfs, so
+# init.mainline.qcom.rc's (tqftpserv && rmtfs) gate never fires. Mark modem
+# services ready once tqftpserv is up so class qcom_modem (GNSS, Radio QMI)
+# starts before system_server waits on IGnss.
+on property:init.svc.vendor.tqftpserv=running
+    setprop vendor.qcom.modem.ready 1
+
 # Boot SLPI and attach hexagonrpcd-sdsp-rootpd/sdsp in ONE atomic action after
 # start_all_remoteproc (CDSP/ADSP) and tqftpserv are up. Starting SLPI directly
 # without start_remoteproc.sh avoids tee/sed/realpath overhead (~390ms) so
