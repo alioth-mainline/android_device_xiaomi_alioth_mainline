@@ -29,6 +29,9 @@ PRODUCT_COPY_FILES += \
 # Health (real PM8150B charger + QCOM FG + DS28E16 battery in 7.4-rc3 kernel)
 TARGET_HEALTH_HAL := default-aidl
 
+# GNSS (upstream me-cafebabe kona QMI-LOC vendor APEX)
+TARGET_GNSS_HAL := kona
+
 # Power (LineageOS libperfmgr AIDL HAL with ADPF + SM8250-AC powerhint.json)
 TARGET_POWER_HAL := perfmgr-lineage
 
@@ -139,12 +142,10 @@ PRODUCT_PACKAGES += \
     all_symlink_firmware_alioth_slpi \
     all_symlink_firmware_alioth_venus \
     android.hardware.biometrics.fingerprint-service.alioth \
-    android.hardware.gnss-service.kona \
     android.hardware.power.stats-service.mainline-rs \
     android.hardware.thermal-service.mainline-rs \
     bdaddr \
     com.android.hardware.radio.qmi \
-    kona-gnss \
     libqdMetaData \
     mapper.qti \
     task_profiles.alioth.json \
@@ -200,7 +201,6 @@ PRODUCT_COPY_FILES += \
 # Permissions (camera permissions are installed by camera.mk)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
-    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
     frameworks/native/data/etc/android.hardware.telephony.calling.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.calling.xml \
     frameworks/native/data/etc/android.hardware.telephony.data.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.data.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
