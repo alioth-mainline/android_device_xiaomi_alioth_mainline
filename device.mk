@@ -30,7 +30,7 @@ PRODUCT_COPY_FILES += \
 TARGET_HEALTH_HAL := default-aidl
 
 # GNSS (upstream me-cafebabe kona QMI-LOC vendor APEX)
-TARGET_GNSS_HAL := kona
+TARGET_GNSS_HAL := qmi-loc
 
 # Power (LineageOS libperfmgr AIDL HAL with ADPF + SM8250-AC powerhint.json)
 TARGET_POWER_HAL := perfmgr-lineage
