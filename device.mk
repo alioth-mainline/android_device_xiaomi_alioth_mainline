@@ -48,6 +48,7 @@ PRODUCT_COPY_FILES += \
 
 # Wi-Fi (QCA6390 ath11k WoWLAN & deep-sleep recovery templates + pure-nl80211 IWifi AIDL HAL;
 # placed before inheriting mainline/qcom-common so device configs win)
+TARGET_WIFI_HAL := none
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service
 
