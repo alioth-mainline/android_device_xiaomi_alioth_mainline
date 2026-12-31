@@ -1,34 +1,57 @@
-# Xiaomi POCO F3 / Redmi K40 / Mi 11X (`alioth_mainline`)
+# Android device tree for Xiaomi POCO F3 / Redmi K40 / Mi 11X (`alioth`) running mainline kernel
 
-**TL;DR:** Mainline Linux kernel bringup device tree for `alioth`
-(Qualcomm SM8250-AC / Snapdragon 870) targeting LineageOS 24.0 / AOSP.
+Mainline-style Android 17 (LineageOS 24.0) device tree for the Xiaomi POCO F3 /
+Redmi K40 / Mi 11X (`alioth`, Qualcomm SM8250-AC / Snapdragon 870) on Linux 7.4.
 
-## Hardware summary
+## Status
 
-| Component | Hardware | Status |
-|-----------|----------|--------|
-| SoC | Qualcomm Snapdragon 870 (`sm8250-ac`) | Bringup |
-| Display | Samsung AMS667XX01 (`1080x2400` DSC cmd) | Kernel patch in `sm8250-mainline` |
-| Touchscreen | FocalTech FT8756 (SPI) | Kernel patch in `sm8250-mainline` |
-| GPU | Adreno 650 (Mesa Freedreno / Turnip) | Bringup |
-| Audio | WCD9385 + 2x CS35L41 | WIP |
-| Wi-Fi / BT | QCA6390 (`ath11k_pci` / `hci_qca`) | Bringup |
-| Modem / RIL | SDX55M | Not enabled yet |
-| Camera / FP / Vibrator | CAMSS / FPC1020 / AW8697 | Not supported |
+| Feature | Works | Notes |
+|---------|-------|-------|
+| Boot | yes | Boot header v3 (`boot` + `vendor_boot`), A/B dynamic partitions (`super`), EROFS, SELinux Enforcing |
+| Display | yes | 120 Hz Samsung E4 AMOLED (`1080x2400` DSC cmd), Mesa Freedreno / Turnip Vulkan 1.3 + `drm_hwcomposer-upstream` |
+| Touch | yes | FocalTech FT8756 over SPI |
+| Audio | yes | Mainline Audio HAL + ALSA UCM2 (`Xiaomi/Alioth`, dual CS35L41 amps + WCD938x mic), Dolby Atmos, AOSP BT Audio AIDL |
+| Media / Video | yes | Hardware decode/encode via Qualcomm Venus V4L2 Codec2 (`H.264`, `HEVC`, `VP8`, `VP9`) |
+| Wi-Fi / Bluetooth | yes | QCA6390 (`ath11k_pci` via `libwifi-hal-desktop`, Wi-Fi + Hotspot concurrency), Bluetooth via `hci_qca` + `bdaddr` |
+| Sensors | yes | Mainline Sensors HAL + `libssc` over SLPI (`hexagonrpcd-sdsp`) |
+| GNSS | yes | QMI LOC over QRTR (`com.android.hardware.gnss.kona` APEX + XTRA3 PSDS) |
+| NFC | yes | NXP SN100T (`android.hardware.nfc-service.nxp`) |
+| Vibrator | yes | AW8697 X-axis LRA |
+| Fingerprint | yes | Side-mounted FPC1540 (`android.hardware.biometrics.fingerprint-service.alioth` over QTEE) |
+| Camera | partial | Stock CamX/CHI HIDL 2.4 over `camera-kernel` + QTI `sm8850` Gralloc; Aperture works for main/front/macro, ultrawide and MiuiCamera remain WIP |
+| Modem / RIL | yes | External SDX55M over PCIe/MHI (`com.android.hardware.radio.qmi` Pure-QMI Rust AIDL v5 APEX + `generic-ims`: 5G NR, 4G LTE, VoLTE/VoNR, SMS, Dual-SIM) |
+| USB / Charging | yes | USB-C PD (`pm8150b` SMB5 + TCPM), ADB/MTP, battery & fast charging |
+| Storage (UFS) | yes | UFS 3.1 HS-G4 2-lane with QCOM Inline Crypto Engine (ICE) and WriteBooster |
+| Security | yes | Stock Keymaster 4.1 & Gatekeeper 1.0 over `external/qcomtee` |
+| Thermal / PowerStats | yes | Mainline Rust Thermal HAL (`VIRTUAL-SKIN` + PMIC/TSENS) and PowerStats HAL |
+| Deep sleep | yes | `s2idle` (`TARGET_SUPPORTS_SUSPEND := true`) |
 
-## Repositories required to build
+## Additional repositories required to build
 
-| Path | Source |
-|------|--------|
-| `device/mainline/qcom-common` | `me-cafebabe-aosp-mainline/android_device_mainline_qcom-common` (`lineage-24.0` + `soc/sm8250` commit) |
-| `kernel/mainline/sm8250-mainline` | Linux `v7.2.8` + `alioth` DTS/driver patches + Android patches |
-| `vendor/xiaomi/alioth` | Firmware blobs extracted from stock MIUI/HyperOS (`TODO(maintainer)`) |
+Use the drop-in local manifest from `https://github.com/romiyusnandar/local_manifests_alioth_mainline`
+(branch `lineage-24.0`) alongside `me-cafebabe-aosp-mainline/local_manifests` (`lineage-24.0`).
 
-## Patches
+| Path | Source | Branch |
+|------|--------|--------|
+| `kernel/mainline/sm8250-mainline` | `https://github.com/alioth-mainline/android_kernel_mainline_sm8250-mainline` | `alioth-v7.4` |
+| `vendor/qcom/opensource/camera-kernel` | `https://github.com/alioth-mainline/android_vendor_qcom_opensource_camera-kernel` | `alioth-7.4` |
+| `hardware/mainline/xiaomi` | `https://github.com/alioth-mainline/android_hardware_mainline_xiaomi` | `lineage-24.0` |
+| `vendor/xiaomi/alioth` | `https://github.com/alioth-mainline/android_vendor_xiaomi_alioth` | `lineage-24.0` |
+| `vendor/xiaomi/sm8250-common` | `https://github.com/alioth-mainline/android_vendor_xiaomi_sm8250-common` | `lineage-24.0` |
 
-Apply the shared patches in
-`device/mainline/common/docs/KERNEL_PATCHES.md`.
+## Kernel
 
-Device-specific kernel patches (DTS, `panel-samsung-ams667xx01`,
-`ft8756`, SM8250 audio/GPU/USB/UFS fixes) are carried directly in
-`kernel/mainline/sm8250-mainline`.
+Uses mainline Linux `7.4` (`alioth-v7.4`, with optional KernelSU variant on
+`alioth-v7.4-ksu`).
+
+## Build
+
+    source build/envsetup.sh
+    breakfast alioth_mainline
+    m bacon
+
+## Known issues
+
+- Camera: MiuiCamera is not yet stable on mainline (proprietary Adreno OpenCL /
+  CDSP post-processing dependencies); Aperture is shipped by default while
+  ultrawide and auxiliary lens tuning remain in progress.
