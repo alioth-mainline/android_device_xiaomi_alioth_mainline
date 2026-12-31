@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow hal_nfc_default vendor_nfc_data_file:dir create_dir_perms;
+allow hal_nfc_default vendor_nfc_data_file:file create_file_perms;
+add_service(hal_nfc_default, hal_vendor_nxp_nxpnfc_service)
