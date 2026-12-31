@@ -191,8 +191,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.encoder.supported.h264=true \
     ro.vendor.v4l2_codec2.encoder.supported.hevc=true
 
-# PowerStats & Thermal configs (Rust mainline-rs HALs)
+# PowerStats, Thermal & GNSS configs
 PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/gps_debug.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps_debug.conf \
     $(DEVICE_PATH)/configs/power_stats_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/power_stats_config.json \
     $(DEVICE_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
