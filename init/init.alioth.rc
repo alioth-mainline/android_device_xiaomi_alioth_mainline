@@ -44,7 +44,7 @@ on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd
     start vendor.hexagonrpcd-sdsp
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1"
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 3"
     setprop vendor.remoteproc.sdsp_ready 1
     start vendor.sensors-mainline
 
@@ -53,6 +53,7 @@ on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp
 service vendor.hexagonrpcd-sdsp-rootpd /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -R /vendor/etc/hexagonrpcd-root
     user system
     group system
+    ioprio rt 0
     disabled
 
 on post-fs-data
