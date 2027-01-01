@@ -17,13 +17,13 @@
   "virtual_skin": {
     "name": "VIRTUAL-SKIN",
     "hysteresis_c": 1.5,
-    "hot_thresholds": [null, 38.0, 41.0, 44.0, 47.0, 51.0, 58.0],
+    "hot_thresholds": [null, 42.0, 45.0, 48.0, 52.0, 56.0, 62.0],
     "cold_thresholds": [null, null, null, null, null, null, null],
     "clamp_min_sensor": "qcom-battery",
     "components": [
-      { "sensor": "qcom-battery", "weight": 0.50 },
-      { "sensor": "pm8150-thermal", "weight": 0.25 },
-      { "sensor": "pm8150b-thermal", "weight": 0.25 }
+      { "sensor": "qcom-battery", "weight": 0.80 },
+      { "sensor": "pm8150-thermal", "weight": 0.10 },
+      { "sensor": "pm8150b-thermal", "weight": 0.10 }
     ]
   },
   "sensor_overrides": [
@@ -31,20 +31,20 @@
       "match_exact": "qcom-battery",
       "sensor_type": "BATTERY",
       "hysteresis_c": 1.0,
-      "hot_thresholds": [null, 40.0, 43.0, 45.0, 48.0, 52.0, 60.0],
+      "hot_thresholds": [null, 42.0, 45.0, 48.0, 52.0, 56.0, 60.0],
       "cold_thresholds": [null, 10.0, 5.0, 0.0, -5.0, -15.0, -20.0]
     },
     {
       "match_exact": "pm8150-thermal",
       "sensor_type": "SKIN",
       "hysteresis_c": 1.5,
-      "hot_thresholds": [null, 43.0, 47.0, 51.0, 55.0, 60.0, 70.0]
+      "hot_thresholds": [null, 65.0, 72.0, 80.0, 88.0, 96.0, 105.0]
     },
     {
       "match_exact": "pm8150l-thermal",
-      "sensor_type": "SKIN",
-      "hysteresis_c": 1.5,
-      "hot_thresholds": [null, 43.0, 47.0, 51.0, 55.0, 60.0, 70.0]
+      "sensor_type": "SOC",
+      "hysteresis_c": 2.0,
+      "hot_thresholds": [null, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0]
     },
     {
       "match_exact": "pm8150b-thermal",

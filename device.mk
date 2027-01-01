@@ -32,6 +32,9 @@ PRODUCT_COPY_FILES += \
 # Health (real PM8150B charger + QCOM FG + DS28E16 battery in 7.4-rc3 kernel)
 TARGET_HEALTH_HAL := default-aidl
 
+# GNSS (upstream me-cafebabe kona QMI-LOC vendor APEX)
+TARGET_GNSS_HAL := kona
+
 # Power (LineageOS libperfmgr AIDL HAL with ADPF + SM8250-AC powerhint.json)
 TARGET_POWER_HAL := perfmgr-lineage
 
@@ -48,6 +51,7 @@ PRODUCT_COPY_FILES += \
 
 # Wi-Fi (QCA6390 ath11k WoWLAN & deep-sleep recovery templates + pure-nl80211 IWifi AIDL HAL;
 # placed before inheriting mainline/qcom-common so device configs win)
+TARGET_WIFI_HAL := none
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service
 
@@ -142,12 +146,10 @@ PRODUCT_PACKAGES += \
     all_symlink_firmware_alioth_slpi \
     all_symlink_firmware_alioth_venus \
     android.hardware.biometrics.fingerprint-service.alioth \
-    android.hardware.gnss-service.kona \
     android.hardware.power.stats-service.mainline-rs \
     android.hardware.thermal-service.mainline-rs \
     bdaddr \
     com.android.hardware.radio.qmi \
-    kona-gnss \
     libqdMetaData \
     mapper.qti \
     task_profiles.alioth.json \
@@ -194,15 +196,31 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.v4l2_codec2.encoder.supported.h264=true \
     ro.vendor.v4l2_codec2.encoder.supported.hevc=true
 
-# PowerStats & Thermal configs (Rust mainline-rs HALs)
+# NFC (NXP SN100T over /dev/nq-nci)
+PRODUCT_PACKAGES += \
+    android.hardware.nfc2-service.nxp \
+    NfcNci \
+    Tag
+
 PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/nfc/init.alioth.nfc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.alioth.nfc.rc \
+    $(DEVICE_PATH)/nfc/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
+    $(DEVICE_PATH)/nfc/libnfc-nxp.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nxp.conf \
+    $(DEVICE_PATH)/nfc/libnfc-nxp_RF.conf:$(TARGET_COPY_OUT_VENDOR)/libnfc-nxp_RF.conf \
+    frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml
+
+# PowerStats, Thermal & GNSS configs
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/gps_debug.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps_debug.conf \
     $(DEVICE_PATH)/configs/power_stats_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/power_stats_config.json \
     $(DEVICE_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
 # Permissions (camera permissions are installed by camera.mk)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
-    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
     frameworks/native/data/etc/android.hardware.telephony.calling.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.calling.xml \
     frameworks/native/data/etc/android.hardware.telephony.data.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.data.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \

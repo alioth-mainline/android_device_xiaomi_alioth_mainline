@@ -177,6 +177,7 @@ DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/vintf/manifest.xml \
     $(DEVICE_PATH)/configs/manifest_camera.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/configs/vintf/device_framework_matrix.xml \
     hardware/dolby/dolby_framework_matrix.xml
 
 # Wi-Fi (mainline ath11k_pci QCA6390 via pure-nl80211 IWifi AIDL HAL)

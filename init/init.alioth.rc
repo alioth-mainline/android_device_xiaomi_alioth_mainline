@@ -27,6 +27,13 @@ on post-fs
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules ath11k_pci
     trigger start_all_remoteproc
 
+# SM8250 uses an external SDX55M PCIe modem and does not run vendor.rmtfs, so
+# init.mainline.qcom.rc's (tqftpserv && rmtfs) gate never fires. Mark modem
+# services ready once tqftpserv is up so class qcom_modem (GNSS, Radio QMI)
+# starts before system_server waits on IGnss.
+on property:init.svc.vendor.tqftpserv=running
+    setprop vendor.qcom.modem.ready 1
+
 # Boot SLPI and attach hexagonrpcd-sdsp-rootpd/sdsp in ONE atomic action after
 # start_all_remoteproc (CDSP/ADSP) and tqftpserv are up. Starting SLPI directly
 # without start_remoteproc.sh avoids tee/sed/realpath overhead (~390ms) so
@@ -37,7 +44,7 @@ on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp
     stop vendor.hexagonrpcd-sdsp
     start vendor.hexagonrpcd-sdsp-rootpd
     start vendor.hexagonrpcd-sdsp
-    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 1"
+    exec u:r:vendor_start_remoteproc:s0 -- /vendor/bin/sh -c "sleep 3"
     setprop vendor.remoteproc.sdsp_ready 1
     start vendor.sensors-mainline
 
@@ -46,6 +53,7 @@ on property:init.svc.vendor.tqftpserv=running && property:vendor.remoteproc.sdsp
 service vendor.hexagonrpcd-sdsp-rootpd /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -R /vendor/etc/hexagonrpcd-root
     user system
     group system
+    ioprio rt 0
     disabled
 
 on post-fs-data
@@ -87,7 +95,9 @@ on property:sys.boot_completed=1
     chown system system /sys/class/devfreq/1d84000.ufshc/min_freq
     chmod 0664 /sys/class/devfreq/1d84000.ufshc/min_freq
     write /sys/class/devfreq/3d00000.gpu/polling_interval 10
-    write /sys/bus/platform/devices/1d84000.ufshc/clkscale_enable 0
+    # Keep spm_lvl 5 (POWERDOWN + LINK_OFF) so ufshcd_reset_and_restore()
+    # reprograms QCOM ICE inline-crypto keyslots after s2idle collapses
+    # UFS_PHY_GDSC; spm_lvl 3 skips key reprogramming and causes CEFES (0x40000).
     write /sys/bus/platform/devices/1d84000.ufshc/spm_lvl 5
     write /sys/bus/platform/devices/1d84000.ufshc/auto_hibern8 150000
     write /sys/block/sda/queue/scheduler mq-deadline
