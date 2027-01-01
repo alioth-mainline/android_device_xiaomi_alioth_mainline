@@ -13,7 +13,6 @@ AB_OTA_UPDATER := true
 
 # Bringup flags
 TARGET_INITIAL_BRINGUP := false
-OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 TARGET_HAS_IR := true
 TARGET_HAS_VIBRATOR := true
 # Deep sleep (s2idle): fastrpc freezer fix, QCA6390 WoW/no-D3, DWC3 wakelock, camcc runtime PM
