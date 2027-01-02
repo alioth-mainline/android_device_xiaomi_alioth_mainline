@@ -4,8 +4,11 @@
 #
 
 # Logical partitions (Virtual A/B)
+system /system erofs ro wait,slotselect,logical,first_stage_mount
 system /system ext4 noatime,ro wait,slotselect,logical,first_stage_mount
+system_ext /system_ext erofs ro wait,slotselect,logical,first_stage_mount
 system_ext /system_ext ext4 noatime,ro wait,slotselect,logical,first_stage_mount
+product /product erofs ro wait,slotselect,logical,first_stage_mount
 product /product ext4 noatime,ro wait,slotselect,logical,first_stage_mount
 vendor /vendor erofs ro wait,slotselect,logical,first_stage_mount
 vendor /vendor ext4 noatime,ro wait,slotselect,logical,first_stage_mount
